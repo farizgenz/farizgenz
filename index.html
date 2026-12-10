@@ -94,16 +94,16 @@ label{font-weight:600;font-size:.92rem}
     <div class="brand-text"><h1>farizgenz</h1><span class="brand-sub">Website Pribadi Fariz</span></div>
   </a>
   <nav class="main-menu" aria-label="Menu utama desktop">
-    <a href="#beranda" class="active">🏠 Beranda</a>
-    <a href="https://farizgenz.github.io/agenda-fariz/">📅 Agenda</a>
-    <a href="#galeri">📸 Galeri</a>
-    <a href="#kki">📚 KKI</a>
+    <a href="#beranda" class="active">⌂ Beranda</a>
+    <a href="https://farizgenz.github.io/agenda-fariz/">▤ Agenda</a>
+    <a href="#galeri">▦ Galeri</a>
+    <a href="#kki">☰ KKI</a>
   </nav>
   <div class="header-icons">
-    <button class="icon-circle" id="btnTheme" type="button" title="Tema gelap/terang" aria-label="Tema gelap terang">☀️</button>
-    <button class="icon-circle" id="btnSearch" type="button" title="Cari menu" aria-label="Cari menu">🔍</button>
-    <button class="icon-circle" id="btnNotif" type="button" title="Nyalakan/matikan notifikasi" aria-label="Notifikasi">🔔</button>
-    <button class="icon-circle" id="btnSound" type="button" title="Suara klik on/off" aria-label="Suara klik">🔊</button>
+    <button class="icon-circle" id="btnTheme" type="button" title="Tema gelap/terang" aria-label="Tema gelap terang">☀</button>
+    <button class="icon-circle" id="btnSearch" type="button" title="Cari menu" aria-label="Cari menu">⌕</button>
+    <button class="icon-circle" id="btnNotif" type="button" title="Nyalakan/matikan notifikasi" aria-label="Notifikasi">◉</button>
+    <button class="icon-circle" id="btnSound" type="button" title="Suara klik on/off" aria-label="Suara klik">♪</button>
   </div>
 </div></header>
 <div class="toast" id="toast"></div>
@@ -112,10 +112,10 @@ label{font-weight:600;font-size:.92rem}
   <h3>Semua Menu</h3>
   <input id="menuSearch" placeholder="Cari menu…" style="margin:0">
   <div class="grid" id="menuGrid">
-    <a href="#beranda"><span class="ic">🏠</span>Beranda</a>
-    <a href="https://farizgenz.github.io/agenda-fariz/"><span class="ic">📅</span>Agenda</a>
-    <a href="#galeri"><span class="ic">📸</span>Galeri</a>
-    <a href="#kki"><span class="ic">📚</span>KKI</a>
+    <a href="#beranda"><span class="ic">⌂</span>Beranda</a>
+    <a href="https://farizgenz.github.io/agenda-fariz/"><span class="ic">▤</span>Agenda</a>
+    <a href="#galeri"><span class="ic">▦</span>Galeri</a>
+    <a href="#kki"><span class="ic">☰</span>KKI</a>
   </div>
 </div></div>
 <main id="beranda">
@@ -128,11 +128,11 @@ label{font-weight:600;font-size:.92rem}
   </div>
   <div class="hero-dots" id="jumboDots"></div>
   <section id="galeri">
-    <h2 class="sec">📸 Galeri</h2>
+    <h2 class="sec">Galeri</h2>
     <div class="gallery" id="galleryGrid"><p class="empty">Memuat galeri…</p></div>
   </section>
   <section id="kki">
-    <h2 class="sec">📚 <span id="kkiTitle">KKI</span></h2>
+    <h2 class="sec"><span id="kkiTitle">KKI</span></h2>
     <div class="card">
       <p id="kkiBody" style="margin:0 0 12px;white-space:pre-wrap">Berkas-berkas Kontrak Kerja Individu yang sudah diupload admin:</p>
       <div id="kkiFiles"><p class="empty">Memuat berkas…</p></div>
@@ -167,14 +167,14 @@ document.querySelectorAll("nav.main-menu a").forEach(a=>a.addEventListener("clic
   a.classList.add("active");
 }));
 const btnTheme=document.getElementById("btnTheme");
-function paintTheme(){const light=document.documentElement.getAttribute("data-theme")==="light";btnTheme.textContent=light?"🌙":"☀️";}
+function paintTheme(){const light=document.documentElement.getAttribute("data-theme")==="light";btnTheme.textContent=light?"☾":"☀";}
 if(localStorage.getItem("fgzTheme")!=="dark")document.documentElement.setAttribute("data-theme","light");
 paintTheme();
 btnTheme.addEventListener("click",()=>{
   const light=document.documentElement.getAttribute("data-theme")==="light";
   if(light){document.documentElement.removeAttribute("data-theme");localStorage.setItem("fgzTheme","dark");}
   else{document.documentElement.setAttribute("data-theme","light");localStorage.setItem("fgzTheme","light");}
-  paintTheme();showToast(light?"Tema gelap 🌙":"Tema terang ☀️");
+  paintTheme();showToast(light?"Tema gelap":"Tema terang");
 });
 const toast=document.getElementById("toast");let toastT;
 function showToast(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove("show"),2600);}
@@ -182,21 +182,21 @@ function showToast(t){toast.textContent=t;toast.classList.add("show");clearTimeo
 document.getElementById("btnSearch").addEventListener("click",()=>{sheet.classList.add("open");setTimeout(()=>document.getElementById("menuSearch").focus(),80);});
 // Notifikasi on/off
 const btnNotif=document.getElementById("btnNotif");
-function paintNotif(){const on=localStorage.getItem("fgzNotif")==="1"&&("Notification"in window)&&Notification.permission==="granted";btnNotif.textContent=on?"🔔":"🔕";btnNotif.classList.toggle("off",!on);}
+function paintNotif(){const on=localStorage.getItem("fgzNotif")==="1"&&("Notification"in window)&&Notification.permission==="granted";btnNotif.textContent=on?"◉":"○";btnNotif.classList.toggle("off",!on);}
 paintNotif();
 btnNotif.addEventListener("click",async()=>{
   if(!("Notification"in window))return showToast("Browser ini tidak mendukung notifikasi.");
-  if(localStorage.getItem("fgzNotif")==="1"){localStorage.setItem("fgzNotif","0");paintNotif();return showToast("Notifikasi dimatikan 🔕");}
+  if(localStorage.getItem("fgzNotif")==="1"){localStorage.setItem("fgzNotif","0");paintNotif();return showToast("Notifikasi dimatikan");}
   const perm=await Notification.requestPermission();
-  if(perm==="granted"){localStorage.setItem("fgzNotif","1");paintNotif();showToast("Notifikasi dinyalakan 🔔");new Notification("farizgenz",{body:"Notifikasi aktif ✔"});}
+  if(perm==="granted"){localStorage.setItem("fgzNotif","1");paintNotif();showToast("Notifikasi dinyalakan");new Notification("farizgenz",{body:"Notifikasi aktif ✔"});}
   else showToast("Izin notifikasi ditolak browser.");
 });
 // Suara klik on/off
 const btnSound=document.getElementById("btnSound");let actx=null;
-function paintSound(){const on=localStorage.getItem("fgzSound")!=="0";btnSound.textContent=on?"🔊":"🔇";btnSound.classList.toggle("off",!on);}
+function paintSound(){const on=localStorage.getItem("fgzSound")!=="0";btnSound.textContent=on?"♪":"—";btnSound.classList.toggle("off",!on);}
 paintSound();
 function clickSound(){if(localStorage.getItem("fgzSound")==="0")return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.09);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.1);}catch(e){}}
-btnSound.addEventListener("click",()=>{const on=localStorage.getItem("fgzSound")==="0";localStorage.setItem("fgzSound",on?"1":"0");paintSound();showToast(on?"Suara klik dinyalakan 🔊":"Suara klik dimatikan 🔇");});
+btnSound.addEventListener("click",()=>{const on=localStorage.getItem("fgzSound")==="0";localStorage.setItem("fgzSound",on?"1":"0");paintSound();showToast(on?"Suara klik dinyalakan":"Suara klik dimatikan");});
 const lb=document.getElementById("lightbox");
 lb.addEventListener("click",()=>lb.style.display="none");
 function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -234,7 +234,7 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
   if(s.kkiTitle)document.getElementById("kkiTitle").textContent=s.kkiTitle;
   if(s.kkiBody)document.getElementById("kkiBody").textContent=s.kkiBody;
   const kf=s.kkiFiles?Object.values(s.kkiFiles):[];
-  document.getElementById("kkiFiles").innerHTML=kf.length?kf.map(f=>'<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border)"><div style="font-size:1.6rem">'+(f.name.toLowerCase().endsWith(".pdf")?"📕":/\.(doc|docx)$/i.test(f.name)?"📘":/\.(xls|xlsx)$/i.test(f.name)?"📗":"📄")+'</div><div style="flex:1;min-width:0"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(f.name)+'</div><div style="color:var(--muted);font-size:.85rem">'+(f.size?Math.round(f.size/1024)+" KB":"")+'</div></div><a class="btn" style="text-decoration:none" href="'+f.data+'" download="'+esc(f.name)+'">⬇ Unduh</a></div>').join(""):'<p class="empty">Belum ada berkas KKI yang diupload.</p>';
+  document.getElementById("kkiFiles").innerHTML=kf.length?kf.map(f=>'<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border)"><div style="font-size:1.6rem">'+(f.name.toLowerCase().endsWith(".pdf")?"📕":/\.(doc|docx)$/i.test(f.name)?"📘":/\.(xls|xlsx)$/i.test(f.name)?"📗":"📄")+'</div><div style="flex:1;min-width:0"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(f.name)+'</div><div style="color:var(--muted);font-size:.85rem">'+(f.size?Math.round(f.size/1024)+" KB":"")+'</div></div><a class="btn" style="text-decoration:none" href="'+f.data+'" download="'+esc(f.name)+'">Unduh</a></div>').join(""):'<p class="empty">Belum ada berkas KKI yang diupload.</p>';
   const grid=document.getElementById("galleryGrid");
   const items=s.gallery?Object.values(s.gallery):[];
   grid.innerHTML=items.length?items.map(g=>'<figure><img src="'+g.img+'" alt="'+esc(g.cap||"")+'"><figcaption>'+esc(g.cap||"")+'</figcaption></figure>').join(""):'<p class="empty">Belum ada foto di galeri.</p>';
