@@ -101,10 +101,6 @@ label{font-weight:600;font-size:.92rem}
 <main id="beranda">
   <div class="hero">
     <img class="hero-bg" id="jumboImg" alt="" style="display:none">
-    <div class="hero-inner">
-      <h2 id="jumboTitle">Selamat datang di farizgenz</h2>
-      <p class="hero-sub" id="jumboSub">Website pribadi Fariz — agenda harian, galeri, dan KKI dalam satu tempat.</p>
-    </div>
   </div>
   <section id="galeri">
     <h2 class="sec">📸 Galeri</h2>
@@ -174,8 +170,6 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
   if(s.logo){document.getElementById("siteLogo").innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz">';}
   if(s.favicon)document.getElementById("favicon").href=s.favicon;
   if(s.jumboImg){const j=document.getElementById("jumboImg");j.src=s.jumboImg;j.style.display="";}
-  if(s.jumboTitle)document.getElementById("jumboTitle").textContent=s.jumboTitle;
-  if(s.jumboSub)document.getElementById("jumboSub").textContent=s.jumboSub;
   if(s.kkiTitle)document.getElementById("kkiTitle").textContent=s.kkiTitle;
   if(s.kkiBody)document.getElementById("kkiBody").textContent=s.kkiBody;
   const kf=s.kkiFiles?Object.values(s.kkiFiles):[];
