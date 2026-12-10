@@ -67,7 +67,7 @@ html[data-theme="light"] dialog{background:#f7fee7!important}
 </style>
 <script>
 (function(){
-  if(localStorage.getItem("fgzTheme")==="light")document.documentElement.setAttribute("data-theme","light");
+  if(localStorage.getItem("fgzTheme")!=="dark")document.documentElement.setAttribute("data-theme","light");
   document.addEventListener("DOMContentLoaded",function(){
     const b=document.createElement("button");
     b.id="btnThemeWali";b.type="button";b.title="Tema gelap/terang";
