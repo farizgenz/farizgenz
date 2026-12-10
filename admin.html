@@ -51,6 +51,11 @@ label{font-weight:600;font-size:.92rem}
     <input id="admEmail" type="email" placeholder="Email admin">
     <input id="admPass" type="password" placeholder="Password">
     <button class="btn" id="loginBtn" style="width:100%">Masuk</button>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn ghost" id="registerBtn" style="flex:1">Daftar</button>
+      <button class="btn ghost" id="resetBtn" style="flex:1">Lupa Password</button>
+    </div>
+    <div style="font-size:.85rem;color:var(--muted);margin-top:10px">Belum pernah daftar? Isi email + password lalu klik <b>Daftar</b> dulu, setelah itu klik Masuk.</div>
     <div class="msg" id="loginMsg"></div>
   </div>
   <div id="panel" style="display:none">
@@ -111,7 +116,16 @@ auth.onAuthStateChanged(u=>{
 });
 $("loginBtn").addEventListener("click",async()=>{
   try{await auth.signInWithEmailAndPassword($("admEmail").value.trim(),$("admPass").value);}
-  catch(e){msg("loginMsg","Login gagal: "+e.message);}
+  catch(e){msg("loginMsg","Login gagal: email belum terdaftar atau password salah. Kalau belum pernah daftar, klik tombol Daftar dulu.");}
+});
+$("registerBtn").addEventListener("click",async()=>{
+  try{await auth.createUserWithEmailAndPassword($("admEmail").value.trim(),$("admPass").value);msg("loginMsg","Pendaftaran berhasil, kamu langsung masuk ✔",true);}
+  catch(e){msg("loginMsg",e.code==="auth/email-already-in-use"?"Email sudah terdaftar — langsung klik Masuk, atau Lupa Password kalau lupa.":"Daftar gagal: "+e.message);}
+});
+$("resetBtn").addEventListener("click",async()=>{
+  const em=$("admEmail").value.trim(); if(!em)return msg("loginMsg","Isi email dulu, lalu klik Lupa Password.");
+  try{await auth.sendPasswordResetEmail(em);msg("loginMsg","Link reset password dikirim ke "+em+" — cek inbox/spam ya.",true);}
+  catch(e){msg("loginMsg","Gagal kirim reset: "+e.message);}
 });
 $("logoutBtn").addEventListener("click",e=>{e.preventDefault();auth.signOut();});
 let settings={};
