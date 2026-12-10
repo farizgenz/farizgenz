@@ -20,7 +20,10 @@ nav.main-menu a{color:var(--text);text-decoration:none;font-weight:600;font-size
 nav.main-menu a:hover{background:rgba(120,160,255,.18)}
 nav.main-menu a.active{background:#fff;color:#0a1440;box-shadow:0 6px 18px rgba(0,20,80,.35)}
 .header-icons{margin-left:auto;display:flex;gap:8px;flex:0 0 auto}
-.icon-circle{width:42px;height:42px;border-radius:50%;background:#fff;color:#0a1440;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.05rem;box-shadow:0 6px 16px rgba(0,20,80,.3)}
+.icon-circle{width:42px;height:42px;border-radius:50%;background:#fff;color:#0a1440;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.05rem;box-shadow:0 6px 16px rgba(0,20,80,.3);border:none;cursor:pointer;position:relative}
+.icon-circle.off{opacity:.55;filter:grayscale(1)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:120;background:rgba(8,14,44,.96);border:1px solid var(--border);color:var(--text);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;display:none;max-width:92vw;text-align:center}
+.toast.show{display:block}
 .fab-menu{position:fixed;right:18px;bottom:22px;z-index:70;display:flex;flex-direction:column;align-items:center;gap:3px}
 .fab-menu button{width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;color:#fff;font-size:24px;background:linear-gradient(135deg,#0057ff,#8a00ff 55%,#ff2e88);box-shadow:0 12px 28px rgba(0,40,160,.55)}
 .fab-menu span{font-size:.72rem;font-weight:700;color:var(--text);text-shadow:0 1px 6px rgba(0,0,0,.7)}
@@ -66,7 +69,13 @@ label{font-weight:600;font-size:.92rem}
     <a href="#galeri">📸 Galeri</a>
     <a href="#kki">📚 KKI</a>
   </nav>
+  <div class="header-icons">
+    <button class="icon-circle" id="btnSearch" type="button" title="Cari menu" aria-label="Cari menu">🔍</button>
+    <button class="icon-circle" id="btnNotif" type="button" title="Nyalakan/matikan notifikasi" aria-label="Notifikasi">🔔</button>
+    <button class="icon-circle" id="btnSound" type="button" title="Suara klik on/off" aria-label="Suara klik">🔊</button>
+  </div>
 </div></header>
+<div class="toast" id="toast"></div>
 <div class="fab-menu"><button id="fabMenuBtn" type="button" aria-label="Semua Menu">⊞</button><span>Semua Menu</span></div>
 <div class="menu-sheet" id="menuSheet"><div class="sheet">
   <h3>Semua Menu</h3>
@@ -126,6 +135,28 @@ document.querySelectorAll("nav.main-menu a").forEach(a=>a.addEventListener("clic
   document.querySelectorAll("nav.main-menu a").forEach(x=>x.classList.remove("active"));
   a.classList.add("active");
 }));
+const toast=document.getElementById("toast");let toastT;
+function showToast(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove("show"),2600);}
+// Cari: buka panel Semua Menu dan fokus ke kolom cari
+document.getElementById("btnSearch").addEventListener("click",()=>{sheet.classList.add("open");setTimeout(()=>document.getElementById("menuSearch").focus(),80);});
+// Notifikasi on/off
+const btnNotif=document.getElementById("btnNotif");
+function paintNotif(){const on=localStorage.getItem("fgzNotif")==="1"&&("Notification"in window)&&Notification.permission==="granted";btnNotif.textContent=on?"🔔":"🔕";btnNotif.classList.toggle("off",!on);}
+paintNotif();
+btnNotif.addEventListener("click",async()=>{
+  if(!("Notification"in window))return showToast("Browser ini tidak mendukung notifikasi.");
+  if(localStorage.getItem("fgzNotif")==="1"){localStorage.setItem("fgzNotif","0");paintNotif();return showToast("Notifikasi dimatikan 🔕");}
+  const perm=await Notification.requestPermission();
+  if(perm==="granted"){localStorage.setItem("fgzNotif","1");paintNotif();showToast("Notifikasi dinyalakan 🔔");new Notification("farizgenz",{body:"Notifikasi aktif ✔"});}
+  else showToast("Izin notifikasi ditolak browser.");
+});
+// Suara klik on/off
+const btnSound=document.getElementById("btnSound");let actx=null;
+function paintSound(){const on=localStorage.getItem("fgzSound")!=="0";btnSound.textContent=on?"🔊":"🔇";btnSound.classList.toggle("off",!on);}
+paintSound();
+function clickSound(){if(localStorage.getItem("fgzSound")==="0")return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.09);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.1);}catch(e){}}
+document.addEventListener("click",e=>{if(e.target.closest("a,button"))clickSound();});
+btnSound.addEventListener("click",()=>{const on=localStorage.getItem("fgzSound")==="0";localStorage.setItem("fgzSound",on?"1":"0");paintSound();showToast(on?"Suara klik dinyalakan 🔊":"Suara klik dimatikan 🔇");});
 const lb=document.getElementById("lightbox");
 lb.addEventListener("click",()=>lb.style.display="none");
 function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
