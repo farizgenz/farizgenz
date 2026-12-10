@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin farizgenz</title><style>
+<title>Admin farizgenz</title>
+<link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>"><style>
 :root{--text:#f2f6ff;--muted:#a9bce0;--card:rgba(10,18,48,.55);--border:rgba(140,170,255,.28)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:#020617;min-height:100dvh}
@@ -63,6 +64,11 @@ label{font-weight:600;font-size:.92rem}
       <img class="preview" id="logoPrev" style="width:96px;height:96px;object-fit:cover;display:none">
       <label>Upload logo baru</label><input type="file" id="logoFile" accept="image/*">
       <button class="btn" id="logoSave">Simpan Logo</button><div class="msg" id="logoMsg"></div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+      <h3 style="margin-top:0">⭐ Favicon (ikon tab browser)</h3>
+      <img class="preview" id="faviconPrev" style="width:64px;height:64px;object-fit:contain;display:none;background:rgba(255,255,255,.08);border-radius:12px;padding:6px">
+      <label>Upload favicon baru (gambar persegi)</label><input type="file" id="faviconFile" accept="image/*">
+      <button class="btn" id="faviconSave">Simpan Favicon</button><div class="msg" id="faviconMsg"></div>
     </div></section>
     <section><h2 class="sec">🌆 Jumbotron</h2><div class="card">
       <img class="preview" id="jumboPrev" style="display:none">
@@ -131,6 +137,7 @@ $("logoutBtn").addEventListener("click",e=>{e.preventDefault();auth.signOut();})
 let settings={};
 function load(){ref.on("value",snap=>{settings=snap.val()||{};
   if(settings.logo){$("logoPrev").src=settings.logo;$("logoPrev").style.display="";}
+  if(settings.favicon){$("faviconPrev").src=settings.favicon;$("faviconPrev").style.display="";document.getElementById("favicon").href=settings.favicon;}
   if(settings.jumboImg){$("jumboPrev").src=settings.jumboImg;$("jumboPrev").style.display="";}
   $("jumboTitle").value=settings.jumboTitle||"";$("jumboSub").value=settings.jumboSub||"";
   $("kkiTitle").value=settings.kkiTitle||"";$("kkiBody").value=settings.kkiBody||"";
@@ -143,6 +150,7 @@ function load(){ref.on("value",snap=>{settings=snap.val()||{};
 });}
 async function save(patch,msgId){try{await ref.update(patch);msg(msgId,"Tersimpan ✔ langsung tampil di website.",true);}catch(e){msg(msgId,"Gagal simpan: "+e.message+" (cek email admin & rules Firebase)");}}
 $("logoSave").addEventListener("click",async()=>{const f=$("logoFile").files[0];if(!f)return msg("logoMsg","Pilih file logo dulu.");save({logo:await compress(f,512)},"logoMsg");});
+$("faviconSave").addEventListener("click",async()=>{const f=$("faviconFile").files[0];if(!f)return msg("faviconMsg","Pilih gambar favicon dulu (PNG/JPG persegi).");save({favicon:await compress(f,128)},"faviconMsg");});
 $("jumboSave").addEventListener("click",async()=>{const patch={jumboTitle:$("jumboTitle").value,jumboSub:$("jumboSub").value};const f=$("jumboFile").files[0];if(f)patch.jumboImg=await compress(f,1600);save(patch,"jumboMsg");});
 $("galSave").addEventListener("click",async()=>{const files=[...$("galFiles").files];if(!files.length)return msg("galMsg","Pilih foto dulu.");try{for(const f of files){await ref.child("gallery").push({img:await compress(f,1200),cap:$("galCap").value});}msg("galMsg",files.length+" foto ditambahkan ✔",true);}catch(e){msg("galMsg","Gagal: "+e.message);}});
 $("kkiSave").addEventListener("click",()=>save({kkiTitle:$("kkiTitle").value,kkiBody:$("kkiBody").value},"kkiMsg"));

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>farizgenz</title><style>
+<title>farizgenz</title>
+<link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>"><style>
 :root{--text:#f2f6ff;--muted:#a9bce0;--card:rgba(10,18,48,.55);--border:rgba(140,170,255,.28)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:#020617;min-height:100dvh}
@@ -163,6 +164,7 @@ function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 firebase.database().ref("farizgenzSite").on("value",snap=>{
   const s=snap.val()||{};
   if(s.logo){document.getElementById("siteLogo").innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz">';}
+  if(s.favicon)document.getElementById("favicon").href=s.favicon;
   if(s.jumboImg){const j=document.getElementById("jumboImg");j.src=s.jumboImg;j.style.display="";}
   if(s.jumboTitle)document.getElementById("jumboTitle").textContent=s.jumboTitle;
   if(s.jumboSub)document.getElementById("jumboSub").textContent=s.jumboSub;
