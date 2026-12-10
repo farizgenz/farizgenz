@@ -117,6 +117,12 @@ html[data-theme="light"] dialog{background:#f7fee7!important}
       <label>Judul jumbotron</label><input id="jumboTitle">
       <label>Subjudul jumbotron</label><textarea id="jumboSub" rows="2"></textarea>
       <button class="btn" id="jumboSave">Simpan Jumbotron</button><div class="msg" id="jumboMsg"></div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+      <h3 style="margin-top:0">🎞️ Slide Jumbotron (beberapa gambar)</h3>
+      <p style="color:var(--muted);margin:0 0 10px">Upload beberapa gambar/foto, jumbotron di website akan bergeser otomatis ke kanan. Kalau slide kosong, gambar jumbotron tunggal di atas yang dipakai.</p>
+      <label>Upload gambar slide (bisa banyak sekaligus)</label><input type="file" id="slideFiles" accept="image/*" multiple>
+      <button class="btn" id="slideSave">Tambah Slide</button><div class="msg" id="slideMsg"></div>
+      <div id="slideList" style="margin-top:14px"></div>
     </div></section>
     <section><h2 class="sec">📸 Galeri</h2><div class="card">
       <label>Upload foto (bisa banyak sekaligus)</label><input type="file" id="galFiles" accept="image/*" multiple>
@@ -185,6 +191,9 @@ function load(){ref.on("value",snap=>{settings=snap.val()||{};
   const g=settings.gallery||{};
   $("galList").innerHTML=Object.entries(g).map(([k,v])=>'<div class="row"><img class="thumb" src="'+v.img+'"><div style="flex:1">'+esc(v.cap||"")+'</div><button class="btn ghost" data-del="'+k+'">Hapus</button></div>').join("")||'<p class="empty">Galeri masih kosong.</p>';
   $("galList").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",async()=>{await ref.child("gallery/"+b.dataset.del).remove();}));
+  const sl=settings.jumboSlides||{};
+  $("slideList").innerHTML=Object.entries(sl).map(([k,v])=>'<div class="row"><img class="thumb" src="'+v.img+'"><div style="flex:1">Slide jumbotron</div><button class="btn ghost" data-sdel="'+k+'">Hapus</button></div>').join("")||'<p class="empty">Belum ada slide, jumbotron memakai gambar tunggal.</p>';
+  $("slideList").querySelectorAll("[data-sdel]").forEach(b=>b.addEventListener("click",async()=>{await ref.child("jumboSlides/"+b.dataset.sdel).remove();}));
   const kf=settings.kkiFiles||{};
   $("kkiList").innerHTML=Object.entries(kf).map(([k,v])=>'<div class="row"><div style="font-size:1.4rem">📄</div><div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(v.name)+'</div><button class="btn ghost" data-kdel="'+k+'">Hapus</button></div>').join("")||'<p class="empty">Belum ada berkas KKI.</p>';
   $("kkiList").querySelectorAll("[data-kdel]").forEach(b=>b.addEventListener("click",async()=>{await ref.child("kkiFiles/"+b.dataset.kdel).remove();}));
@@ -193,6 +202,7 @@ async function save(patch,msgId){try{await ref.update(patch);msg(msgId,"Tersimpa
 $("logoSave").addEventListener("click",async()=>{const f=$("logoFile").files[0];if(!f)return msg("logoMsg","Pilih file logo dulu.");save({logo:await compress(f,512)},"logoMsg");});
 $("faviconSave").addEventListener("click",async()=>{const f=$("faviconFile").files[0];if(!f)return msg("faviconMsg","Pilih gambar favicon dulu (PNG/JPG persegi).");save({favicon:await compress(f,128)},"faviconMsg");});
 $("jumboSave").addEventListener("click",async()=>{const patch={jumboTitle:$("jumboTitle").value,jumboSub:$("jumboSub").value};const f=$("jumboFile").files[0];if(f)patch.jumboImg=await compress(f,1600);save(patch,"jumboMsg");});
+$("slideSave").addEventListener("click",async()=>{const files=[...$("slideFiles").files];if(!files.length)return msg("slideMsg","Pilih gambar slide dulu.");try{for(const f of files){await ref.child("jumboSlides").push({img:await compress(f,1600)});}msg("slideMsg",files.length+" slide ditambahkan ✔ jumbotron langsung bergeser otomatis.",true);}catch(e){msg("slideMsg","Gagal: "+e.message);}});
 $("galSave").addEventListener("click",async()=>{const files=[...$("galFiles").files];if(!files.length)return msg("galMsg","Pilih foto dulu.");try{for(const f of files){await ref.child("gallery").push({img:await compress(f,1200),cap:$("galCap").value});}msg("galMsg",files.length+" foto ditambahkan ✔",true);}catch(e){msg("galMsg","Gagal: "+e.message);}});
 $("kkiSave").addEventListener("click",()=>save({kkiTitle:$("kkiTitle").value,kkiBody:$("kkiBody").value},"kkiMsg"));
 $("kkiUpload").addEventListener("click",async()=>{
