@@ -44,7 +44,7 @@ label{font-weight:600;font-size:.92rem}
 .msg{font-size:.9rem;margin-top:8px;color:#fca5a5}.ok{color:#86efac}
 </style></head>
 <body><div class="bg-anim"></div>
-<header><div class="logo">F</div><h1>Admin farizgenz</h1>
+<header><div class="logo" id="admLogo">F</div><h1>Admin farizgenz</h1>
 <nav><a href="index.html">← Lihat Website</a><a href="#" id="logoutBtn" style="display:none">Keluar</a></nav></header>
 <div class="wrap">
   <div class="card" id="loginCard" style="max-width:430px;margin:40px auto;text-align:center">
@@ -136,7 +136,7 @@ $("resetBtn").addEventListener("click",async()=>{
 $("logoutBtn").addEventListener("click",e=>{e.preventDefault();auth.signOut();});
 let settings={};
 function load(){ref.on("value",snap=>{settings=snap.val()||{};
-  if(settings.logo){$("logoPrev").src=settings.logo;$("logoPrev").style.display="";}
+  if(settings.logo){$("logoPrev").src=settings.logo;$("logoPrev").style.display="";$("admLogo").innerHTML='<img src="'+settings.logo+'" alt="Logo">';}
   if(settings.favicon){$("faviconPrev").src=settings.favicon;$("faviconPrev").style.display="";document.getElementById("favicon").href=settings.favicon;}
   if(settings.jumboImg){$("jumboPrev").src=settings.jumboImg;$("jumboPrev").style.display="";}
   $("jumboTitle").value=settings.jumboTitle||"";$("jumboSub").value=settings.jumboSub||"";
