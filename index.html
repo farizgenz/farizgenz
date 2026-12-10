@@ -152,7 +152,7 @@ document.querySelectorAll("nav.main-menu a").forEach(a=>a.addEventListener("clic
 }));
 const btnTheme=document.getElementById("btnTheme");
 function paintTheme(){const light=document.documentElement.getAttribute("data-theme")==="light";btnTheme.textContent=light?"🌙":"☀️";}
-if(localStorage.getItem("fgzTheme")==="light")document.documentElement.setAttribute("data-theme","light");
+if(localStorage.getItem("fgzTheme")!=="dark")document.documentElement.setAttribute("data-theme","light");
 paintTheme();
 btnTheme.addEventListener("click",()=>{
   const light=document.documentElement.getAttribute("data-theme")==="light";
