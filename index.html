@@ -53,7 +53,9 @@ nav.main-menu a.active{background:#fff;color:#052e12;box-shadow:0 6px 18px rgba(
 .hero-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:rgba(0,0,0,.45);color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease;backdrop-filter:blur(6px)}
 .hero-slides:hover .hero-nav,.hero-slides:focus-within .hero-nav{opacity:1}
 .hero-nav.prev{left:14px}.hero-nav.next{right:14px}
-.hero-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
+.site-tagline{text-align:center;font-size:clamp(1.3rem,3.5vw,2.1rem);font-weight:800;letter-spacing:.02em;margin:18px 10px 14px;background:linear-gradient(90deg,#17b845,#a3e635,#65a30d,#17b845);background-size:220% 100%;animation:gradShift 7s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-dots{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
+html[data-theme="light"] .hero-dots button{background:rgba(10,122,46,.3)}
 .hero-dots button{width:10px;height:10px;border-radius:50%;border:none;padding:0;cursor:pointer;background:rgba(255,255,255,.45);transition:all .3s ease}
 .hero-dots button.on{background:#a3e635;width:26px;border-radius:999px}
 .hero-inner{position:relative;width:100%;padding:90px clamp(20px,4vw,64px) 40px;background:linear-gradient(transparent,rgba(0,4,24,.82))}
@@ -117,12 +119,14 @@ label{font-weight:600;font-size:.92rem}
   </div>
 </div></div>
 <main id="beranda">
+  <div class="site-tagline">Website Fariz Fadhlillah</div>
   <div class="hero">
     <div class="hero-slides" id="jumboSlides" style="display:none"><div class="hero-track" id="jumboTrack"></div>
     <button class="hero-nav prev" id="jumboPrev" type="button" aria-label="Slide sebelumnya">‹</button>
     <button class="hero-nav next" id="jumboNext" type="button" aria-label="Slide berikutnya">›</button>
-    <div class="hero-dots" id="jumboDots"></div></div>
+    </div>
   </div>
+  <div class="hero-dots" id="jumboDots"></div>
   <section id="galeri">
     <h2 class="sec">📸 Galeri</h2>
     <div class="gallery" id="galleryGrid"><p class="empty">Memuat galeri…</p></div>
