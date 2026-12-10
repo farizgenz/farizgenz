@@ -198,12 +198,24 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
     try{
       actx=actx||new (window.AudioContext||window.webkitAudioContext)();
       if(actx.state==="suspended")actx.resume();
+      const t=actx.currentTime;
+      // "pop" lembut yang satisfying: nada turun cepat + bunyi ketuk halus
       const o=actx.createOscillator(),g=actx.createGain();
-      o.type="sine";o.frequency.setValueAtTime(920,actx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(620,actx.currentTime+.07);
-      g.gain.setValueAtTime(.12,actx.currentTime);
-      g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.09);
-      o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.1);
+      o.type="sine";
+      o.frequency.setValueAtTime(680+Math.random()*60,t);
+      o.frequency.exponentialRampToValueAtTime(190,t+.09);
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.22,t+.008);
+      g.gain.exponentialRampToValueAtTime(.0001,t+.13);
+      o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.14);
+      const nb=actx.createBuffer(1,actx.sampleRate*.03,actx.sampleRate);
+      const ch=nb.getChannelData(0);
+      for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,2);
+      const ns=actx.createBufferSource();ns.buffer=nb;
+      const nf=actx.createBiquadFilter();nf.type="bandpass";nf.frequency.value=2400;nf.Q.value=1.1;
+      const ng=actx.createGain();ng.gain.setValueAtTime(.10,t);
+      ng.gain.exponentialRampToValueAtTime(.0001,t+.035);
+      ns.connect(nf);nf.connect(ng);ng.connect(actx.destination);ns.start(t);
     }catch(e){}
   }
   document.addEventListener("pointerdown",function(e){
