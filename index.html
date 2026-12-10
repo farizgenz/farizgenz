@@ -165,7 +165,6 @@ const btnSound=document.getElementById("btnSound");let actx=null;
 function paintSound(){const on=localStorage.getItem("fgzSound")!=="0";btnSound.textContent=on?"🔊":"🔇";btnSound.classList.toggle("off",!on);}
 paintSound();
 function clickSound(){if(localStorage.getItem("fgzSound")==="0")return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.09);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.1);}catch(e){}}
-document.addEventListener("click",e=>{if(e.target.closest("a,button"))clickSound();});
 btnSound.addEventListener("click",()=>{const on=localStorage.getItem("fgzSound")==="0";localStorage.setItem("fgzSound",on?"1":"0");paintSound();showToast(on?"Suara klik dinyalakan 🔊":"Suara klik dimatikan 🔇");});
 const lb=document.getElementById("lightbox");
 lb.addEventListener("click",()=>lb.style.display="none");
