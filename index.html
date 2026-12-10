@@ -227,7 +227,6 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
     document.getElementById("jumboNext").style.display=single?"none":"";
     dots.style.display=single?"none":"";
   }
-  }
   if(s.kkiTitle)document.getElementById("kkiTitle").textContent=s.kkiTitle;
   if(s.kkiBody)document.getElementById("kkiBody").textContent=s.kkiBody;
   const kf=s.kkiFiles?Object.values(s.kkiFiles):[];
