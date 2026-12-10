@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>farizgenz</title><style>
+:root{--text:#f2f6ff;--muted:#a9bce0;--card:rgba(10,18,48,.55);--border:rgba(140,170,255,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:#020617;min-height:100dvh}
+.bg-anim{position:fixed;inset:0;z-index:-1;background:linear-gradient(120deg,#000428,#001a66,#2a0a6e,#5c0a5e,#003b66,#000428);background-size:300% 300%;animation:bgMove 24s ease-in-out infinite}
+@keyframes bgMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes gradShift{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(4,8,32,.72);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border-bottom:1px solid var(--border)}
+header .logo{width:44px;height:44px;border-radius:12px;object-fit:cover;background:linear-gradient(135deg,#0057ff,#8a00ff,#ff2e88);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff;flex:0 0 auto;overflow:hidden}
+header .logo img{width:100%;height:100%;object-fit:cover}
+header h1{font-size:1.35rem;margin:0;letter-spacing:.02em;background:linear-gradient(90deg,#6ab0ff,#c07bff,#ff7ab8);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 12px;border-radius:999px}
+nav a:hover{background:rgba(120,160,255,.18)}
+main{max-width:1000px;margin:0 auto;padding:0 16px 40px}
+.jumbotron{position:relative;margin:18px 0 8px;border-radius:24px;overflow:hidden;min-height:320px;display:flex;align-items:flex-end;background:linear-gradient(120deg,#001a66,#2a0a6e 55%,#8a0a5e);background-size:220% 100%;animation:gradShift 14s linear infinite;border:1px solid var(--border);box-shadow:0 18px 44px rgba(0,10,60,.5)}
+.jumbotron img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jumbotron .overlay{position:relative;width:100%;padding:70px 26px 24px;background:linear-gradient(transparent,rgba(0,4,24,.82))}
+.jumbotron h2{margin:0 0 6px;font-size:2rem}
+.jumbotron p{margin:0;color:#d7e4ff;max-width:640px}
+section{margin-top:34px}
+section h2.sec{font-size:1.4rem;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--card)}
+.gallery img{width:100%;height:170px;object-fit:cover;display:block;cursor:pointer}
+.gallery figcaption{padding:10px 12px;font-size:.9rem;color:var(--muted)}
+.empty{color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:26px 16px 34px;font-size:.9rem}
+.btn{display:inline-block;padding:11px 18px;border:none;border-radius:12px;color:#fff;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#0057ff,#8a00ff,#ff2e88,#0057ff);background-size:220% 100%;animation:gradShift 7s linear infinite;box-shadow:0 10px 24px rgba(90,0,200,.4)}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--border);animation:none;box-shadow:none}
+input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(6,12,36,.7);color:var(--text);font:inherit;margin:6px 0 12px}
+label{font-weight:600;font-size:.92rem}
+.lightbox{position:fixed;inset:0;background:rgba(0,2,16,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.lightbox img{max-width:100%;max-height:100%;border-radius:14px}
+</style></head>
+<body><div class="bg-anim"></div>
+<header>
+  <div class="logo" id="siteLogo">F</div>
+  <h1>farizgenz</h1>
+  <nav>
+    <a href="#beranda">Beranda</a>
+    <a href="https://farizgenz.github.io/agenda-fariz/">Agenda Fariz</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#kki">KKI</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+<main id="beranda">
+  <div class="jumbotron">
+    <img class="bg" id="jumboImg" alt="" style="display:none">
+    <div class="overlay">
+      <h2 id="jumboTitle">Selamat datang di farizgenz</h2>
+      <p id="jumboSub">Website pribadi Fariz — agenda harian, galeri, dan KKI dalam satu tempat.</p>
+    </div>
+  </div>
+  <section id="galeri">
+    <h2 class="sec">📸 Galeri</h2>
+    <div class="gallery" id="galleryGrid"><p class="empty">Memuat galeri…</p></div>
+  </section>
+  <section id="kki">
+    <h2 class="sec">📚 <span id="kkiTitle">KKI</span></h2>
+    <div class="card">
+      <p id="kkiBody" style="margin:0 0 12px;white-space:pre-wrap">Berkas-berkas Kontrak Kerja Individu yang sudah diupload admin:</p>
+      <div id="kkiFiles"><p class="empty">Memuat berkas…</p></div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> farizgenz</footer>
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCf0R9CFk5Xh7e37PLV_urUFKAmqI3WGmc",
+  authDomain: "agenda-fariz.firebaseapp.com",
+  databaseURL: "https://agenda-fariz-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "agenda-fariz",
+  storageBucket: "agenda-fariz.firebasestorage.app",
+  messagingSenderId: "1026996602407",
+  appId: "1:1026996602407:web:785f5477ea5601e364f002"
+};
+firebase.initializeApp(firebaseConfig);
+document.getElementById("yr").textContent=new Date().getFullYear();
+const lb=document.getElementById("lightbox");
+lb.addEventListener("click",()=>lb.style.display="none");
+function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+firebase.database().ref("farizgenzSite").on("value",snap=>{
+  const s=snap.val()||{};
+  if(s.logo){document.getElementById("siteLogo").innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz">';}
+  if(s.jumboImg){const j=document.getElementById("jumboImg");j.src=s.jumboImg;j.style.display="";}
+  if(s.jumboTitle)document.getElementById("jumboTitle").textContent=s.jumboTitle;
+  if(s.jumboSub)document.getElementById("jumboSub").textContent=s.jumboSub;
+  if(s.kkiTitle)document.getElementById("kkiTitle").textContent=s.kkiTitle;
+  if(s.kkiBody)document.getElementById("kkiBody").textContent=s.kkiBody;
+  const kf=s.kkiFiles?Object.values(s.kkiFiles):[];
+  document.getElementById("kkiFiles").innerHTML=kf.length?kf.map(f=>'<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border)"><div style="font-size:1.6rem">'+(f.name.toLowerCase().endsWith(".pdf")?"📕":/\.(doc|docx)$/i.test(f.name)?"📘":/\.(xls|xlsx)$/i.test(f.name)?"📗":"📄")+'</div><div style="flex:1;min-width:0"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(f.name)+'</div><div style="color:var(--muted);font-size:.85rem">'+(f.size?Math.round(f.size/1024)+" KB":"")+'</div></div><a class="btn" style="text-decoration:none" href="'+f.data+'" download="'+esc(f.name)+'">⬇ Unduh</a></div>').join(""):'<p class="empty">Belum ada berkas KKI yang diupload.</p>';
+  const grid=document.getElementById("galleryGrid");
+  const items=s.gallery?Object.values(s.gallery):[];
+  grid.innerHTML=items.length?items.map(g=>'<figure><img src="'+g.img+'" alt="'+esc(g.cap||"")+'"><figcaption>'+esc(g.cap||"")+'</figcaption></figure>').join(""):'<p class="empty">Belum ada foto di galeri.</p>';
+  grid.querySelectorAll("img").forEach(im=>im.addEventListener("click",()=>{document.getElementById("lightboxImg").src=im.src;lb.style.display="flex";}));
+},()=>{document.getElementById("galleryGrid").innerHTML='<p class="empty">Belum ada foto di galeri.</p>';});
+</script></body></html>
