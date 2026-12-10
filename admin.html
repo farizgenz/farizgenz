@@ -42,7 +42,48 @@ label{font-weight:600;font-size:.92rem}
 .thumb{width:110px;height:80px;object-fit:cover;border-radius:10px}
 .row{display:flex;gap:12px;align-items:center;margin:8px 0}
 .msg{font-size:.9rem;margin-top:8px;color:#fca5a5}.ok{color:#86efac}
-</style></head>
+</style>
+<style id="waliTheme">
+:root{--bg:#000000;--text:#f4ffe9;--muted:#b7e4a8;--card:rgba(4,32,14,.62);--border:rgba(150,230,120,.32);--accent:#17b845;--accent2:#a3e635}
+body{background:#000!important;color:var(--text)}
+.bg-anim{background:linear-gradient(120deg,#000000,#032b12,#0a7a2e,#14532d,#3f6212,#032b12,#000000)!important;background-size:300% 300%!important;animation:bgMove 22s ease-in-out infinite!important}
+@keyframes bgMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+header{background:rgba(0,10,4,.8)!important}
+header h1{background:linear-gradient(90deg,#17b845,#a3e635,#fef9c3,#4ade80,#17b845)!important;background-size:220% 100%!important;animation:gradShift 7s linear infinite!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.btn,.btn.primary,#addBtn,.fab-menu button{background:linear-gradient(90deg,#0a7a2e,#17b845,#a3e635,#fef9c3,#17b845,#0a7a2e)!important;background-size:260% 100%!important;animation:gradShift 7s linear infinite!important;color:#04150a!important;border:none!important}
+.btn.ghost{background:rgba(255,255,255,.08)!important;color:var(--text)!important;border:1px solid var(--border)!important;animation:none!important}
+.spot-card,.jumbotron{background:linear-gradient(120deg,#032b12,#0a7a2e 40%,#65a30d 75%,#14532d)!important;background-size:260% 100%!important;animation:gradShift 14s ease-in-out infinite!important}
+@keyframes gradShift{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+input,select,textarea{background:rgba(2,20,8,.75)!important;color:var(--text)!important;border-color:var(--border)!important}
+dialog{background:#04150a!important;color:var(--text)!important}
+.icon-btn,.btn:not(.primary):not(.ghost){background:rgba(20,60,30,.6)!important;color:var(--text)!important}
+#btnThemeWali{position:fixed;top:12px;right:12px;z-index:200;width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;background:#fff;color:#052e12;font-size:1.05rem;box-shadow:0 6px 16px rgba(10,80,30,.4)}
+html[data-theme="light"]{--bg:#f2fbe9;--text:#0b2e16;--muted:#3f6212;--card:rgba(255,255,255,.66);--border:rgba(10,122,46,.3)}
+html[data-theme="light"] body{background:#f2fbe9!important}
+html[data-theme="light"] .bg-anim{background:linear-gradient(120deg,#f7fee7,#dcfce7,#bbf7d0,#fef9c3,#d9f99d,#f7fee7)!important;background-size:300% 300%!important}
+html[data-theme="light"] header{background:rgba(247,254,231,.85)!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:rgba(255,255,255,.8)!important}
+html[data-theme="light"] dialog{background:#f7fee7!important}
+</style>
+<script>
+(function(){
+  if(localStorage.getItem("fgzTheme")==="light")document.documentElement.setAttribute("data-theme","light");
+  document.addEventListener("DOMContentLoaded",function(){
+    const b=document.createElement("button");
+    b.id="btnThemeWali";b.type="button";b.title="Tema gelap/terang";
+    function paint(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"🌙":"☀️";}
+    paint();
+    b.addEventListener("click",function(){
+      const light=document.documentElement.getAttribute("data-theme")==="light";
+      if(light){document.documentElement.removeAttribute("data-theme");localStorage.setItem("fgzTheme","dark");}
+      else{document.documentElement.setAttribute("data-theme","light");localStorage.setItem("fgzTheme","light");}
+      paint();
+    });
+    document.body.appendChild(b);
+  });
+})();
+</script>
+</head>
 <body><div class="bg-anim"></div>
 <header><div class="logo" id="admLogo">F</div><h1>Admin farizgenz</h1>
 <nav><a href="index.html">← Lihat Website</a><a href="#" id="logoutBtn" style="display:none">Keluar</a></nav></header>
