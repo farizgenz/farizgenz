@@ -36,10 +36,12 @@ nav.main-menu a.active{background:#fff;color:#0a1440;box-shadow:0 6px 18px rgba(
 .sheet .grid a{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text);text-decoration:none;font-size:.85rem;font-weight:600;padding:12px 4px;border-radius:14px;background:rgba(120,160,255,.1)}
 .sheet .grid a .ic{font-size:1.5rem}
 @media(max-width:760px){nav.main-menu{display:none}.brand-sub{display:none}}
-.jumbotron{margin:-18px calc(-1*clamp(14px,3vw,40px)) 8px;border-radius:0;border-left:none;border-right:none;min-height:calc(100dvh - 92px)}
-.jumbotron .overlay{padding:90px clamp(20px,4vw,64px) 40px}
-.jumbotron h2{font-size:clamp(1.9rem,5vw,3rem)}
-.jumbotron p{font-size:clamp(1rem,2vw,1.15rem);max-width:760px}
+.hero{position:relative;margin:-18px calc(-1*clamp(14px,3vw,40px)) 8px;padding:38px clamp(14px,3vw,40px) 26px;overflow:hidden}
+.hero-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55) saturate(160%);transform:scale(1.15)}
+.hero-inner{position:relative;max-width:1210px;margin:0 auto}
+.hero h2{margin:0 0 6px;font-size:clamp(1.7rem,4vw,2.6rem);text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.hero .hero-sub{margin:0 0 18px;color:#d7e4ff;font-size:clamp(1rem,2vw,1.15rem);text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.jumbotron{position:relative;margin:0;border-radius:28px;overflow:hidden;height:min(70dvh,685px);min-height:300px;border:1px solid var(--border);box-shadow:0 18px 44px rgba(0,10,60,.5);background:linear-gradient(120deg,#001a66,#2a0a6e 55%,#8a0a5e);background-size:220% 100%;animation:gradShift 14s linear infinite}
 main{width:100%;max-width:none;margin:0;padding:18px clamp(14px,3vw,40px) 40px}
 .jumbotron{position:relative;margin:18px 0 8px;border-radius:24px;overflow:hidden;min-height:320px;display:flex;align-items:flex-end;background:linear-gradient(120deg,#001a66,#2a0a6e 55%,#8a0a5e);background-size:220% 100%;animation:gradShift 14s linear infinite;border:1px solid var(--border);box-shadow:0 18px 44px rgba(0,10,60,.5)}
 .jumbotron img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -94,11 +96,14 @@ label{font-weight:600;font-size:.92rem}
   </div>
 </div></div>
 <main id="beranda">
-  <div class="jumbotron">
-    <img class="bg" id="jumboImg" alt="" style="display:none">
-    <div class="overlay">
+  <div class="hero">
+    <img class="hero-blur" id="jumboBlur" alt="" style="display:none">
+    <div class="hero-inner">
       <h2 id="jumboTitle">Selamat datang di farizgenz</h2>
-      <p id="jumboSub">Website pribadi Fariz — agenda harian, galeri, dan KKI dalam satu tempat.</p>
+      <p class="hero-sub" id="jumboSub">Website pribadi Fariz — agenda harian, galeri, dan KKI dalam satu tempat.</p>
+      <div class="jumbotron">
+        <img class="bg" id="jumboImg" alt="" style="display:none">
+      </div>
     </div>
   </div>
   <section id="galeri">
@@ -169,7 +174,7 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
   const s=snap.val()||{};
   if(s.logo){document.getElementById("siteLogo").innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz">';}
   if(s.favicon)document.getElementById("favicon").href=s.favicon;
-  if(s.jumboImg){const j=document.getElementById("jumboImg");j.src=s.jumboImg;j.style.display="";}
+  if(s.jumboImg){const j=document.getElementById("jumboImg");j.src=s.jumboImg;j.style.display="";const b=document.getElementById("jumboBlur");b.src=s.jumboImg;b.style.display="";}
   if(s.jumboTitle)document.getElementById("jumboTitle").textContent=s.jumboTitle;
   if(s.jumboSub)document.getElementById("jumboSub").textContent=s.jumboSub;
   if(s.kkiTitle)document.getElementById("kkiTitle").textContent=s.kkiTitle;
