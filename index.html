@@ -37,7 +37,7 @@ nav.main-menu a.active{background:#fff;color:#052e12;box-shadow:0 6px 18px rgba(
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:120;background:rgba(2,24,10,.96);border:1px solid var(--border);color:var(--text);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;display:none;max-width:92vw;text-align:center}
 .toast.show{display:block}
 .fab-menu{position:fixed;right:18px;bottom:22px;z-index:70;display:flex;flex-direction:column;align-items:center;gap:3px}
-.fab-menu button{width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;color:#fff;font-size:24px;background:linear-gradient(135deg,#0a7a2e,#17b845 45%,#a3e635 80%,#fef9c3);background-size:220% 220%;animation:gradShift 8s ease-in-out infinite;box-shadow:0 12px 28px rgba(10,122,46,.55)}
+.fab-menu button{width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;padding:0;background:linear-gradient(135deg,#0a7a2e,#17b845 45%,#a3e635 80%,#fef9c3);background-size:220% 220%;animation:gradShift 8s ease-in-out infinite;box-shadow:0 12px 28px rgba(10,122,46,.55)}
 .fab-menu span{font-size:.72rem;font-weight:700;color:var(--text);text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .menu-sheet{position:fixed;inset:0;z-index:90;background:rgba(0,2,16,.6);display:none;align-items:flex-end;justify-content:center}
 .menu-sheet.open{display:flex}
@@ -109,7 +109,7 @@ label{font-weight:600;font-size:.92rem}
   </div>
 </div></header>
 <div class="toast" id="toast"></div>
-<div class="fab-menu"><button id="fabMenuBtn" type="button" aria-label="Semua Menu"><svg class="ic-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button><span>Semua Menu</span></div>
+<div class="fab-menu"><button id="fabMenuBtn" type="button" aria-label="Semua Menu"><svg class="ic-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div>
 <div class="menu-sheet" id="menuSheet"><div class="sheet">
   <h3>Semua Menu</h3>
   <input id="menuSearch" placeholder="Cari menu…" style="margin:0">
