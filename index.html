@@ -225,7 +225,7 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
     go(0);
     function restart(){
       if(window._jumboTimer)clearInterval(window._jumboTimer);
-      if(imgs.length>1)window._jumboTimer=setInterval(()=>go(idx+1),4000);
+      if(imgs.length>1)window._jumboTimer=setInterval(()=>go(idx+1),10000);
     }
     restart();
     document.getElementById("jumboPrev").onclick=()=>{go(idx-1);restart();};
