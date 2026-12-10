@@ -3,6 +3,15 @@
 <title>farizgenz</title>
 <link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>"><style>
 :root{--text:#f4ffe9;--muted:#b7e4a8;--card:rgba(4,32,14,.55);--border:rgba(150,230,120,.32)}
+html[data-theme="light"]{--text:#0b2e16;--muted:#3f6212;--card:rgba(255,255,255,.62);--border:rgba(10,122,46,.3)}
+html[data-theme="light"] body{background:#f2fbe9}
+html[data-theme="light"] .bg-anim{background:linear-gradient(120deg,#f7fee7,#dcfce7,#bbf7d0,#fef9c3,#d9f99d,#f7fee7);background-size:300% 300%}
+html[data-theme="light"] header{background:rgba(247,254,231,.8)}
+html[data-theme="light"] .sheet{background:rgba(247,254,231,.97)}
+html[data-theme="light"] .toast{background:rgba(247,254,231,.96)}
+html[data-theme="light"] input,html[data-theme="light"] textarea{background:rgba(255,255,255,.75)}
+html[data-theme="light"] nav.main-menu a.active{background:#0a7a2e;color:#fff}
+html[data-theme="light"] .icon-circle{background:#fff;color:#052e12;box-shadow:0 6px 16px rgba(10,80,30,.25)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:#000000;min-height:100dvh}
 .bg-anim{position:fixed;inset:0;z-index:-1;background:linear-gradient(120deg,#000000,#032b12,#0a7a2e,#14532d,#3f6212,#032b12,#000000);background-size:300% 300%;animation:bgMove 22s ease-in-out infinite}
@@ -80,6 +89,7 @@ label{font-weight:600;font-size:.92rem}
     <a href="#kki">📚 KKI</a>
   </nav>
   <div class="header-icons">
+    <button class="icon-circle" id="btnTheme" type="button" title="Tema gelap/terang" aria-label="Tema gelap terang">☀️</button>
     <button class="icon-circle" id="btnSearch" type="button" title="Cari menu" aria-label="Cari menu">🔍</button>
     <button class="icon-circle" id="btnNotif" type="button" title="Nyalakan/matikan notifikasi" aria-label="Notifikasi">🔔</button>
     <button class="icon-circle" id="btnSound" type="button" title="Suara klik on/off" aria-label="Suara klik">🔊</button>
@@ -140,6 +150,16 @@ document.querySelectorAll("nav.main-menu a").forEach(a=>a.addEventListener("clic
   document.querySelectorAll("nav.main-menu a").forEach(x=>x.classList.remove("active"));
   a.classList.add("active");
 }));
+const btnTheme=document.getElementById("btnTheme");
+function paintTheme(){const light=document.documentElement.getAttribute("data-theme")==="light";btnTheme.textContent=light?"🌙":"☀️";}
+if(localStorage.getItem("fgzTheme")==="light")document.documentElement.setAttribute("data-theme","light");
+paintTheme();
+btnTheme.addEventListener("click",()=>{
+  const light=document.documentElement.getAttribute("data-theme")==="light";
+  if(light){document.documentElement.removeAttribute("data-theme");localStorage.setItem("fgzTheme","dark");}
+  else{document.documentElement.setAttribute("data-theme","light");localStorage.setItem("fgzTheme","light");}
+  paintTheme();showToast(light?"Tema gelap 🌙":"Tema terang ☀️");
+});
 const toast=document.getElementById("toast");let toastT;
 function showToast(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove("show"),2600);}
 // Cari: buka panel Semua Menu dan fokus ke kolom cari
