@@ -104,7 +104,6 @@ label{font-weight:600;font-size:.92rem}
   </nav>
   <div class="header-icons">
     <button class="icon-circle" id="btnTheme" type="button" title="Tema gelap/terang" aria-label="Tema gelap terang"><svg class="ic-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-    <button class="icon-circle" id="btnSearch" type="button" title="Cari menu" aria-label="Cari menu"><svg class="ic-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
     <button class="icon-circle" id="btnNotif" type="button" title="Nyalakan/matikan notifikasi" aria-label="Notifikasi"><svg class="ic-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></button>
     <button class="icon-circle" id="btnSound" type="button" title="Suara klik on/off" aria-label="Suara klik"><svg class="ic-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg></button>
   </div>
@@ -184,7 +183,7 @@ btnTheme.addEventListener("click",()=>{
 const toast=document.getElementById("toast");let toastT;
 function showToast(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove("show"),2600);}
 // Cari: buka panel Semua Menu dan fokus ke kolom cari
-document.getElementById("btnSearch").addEventListener("click",()=>{sheet.classList.add("open");setTimeout(()=>document.getElementById("menuSearch").focus(),80);});
+
 // Notifikasi on/off
 const btnNotif=document.getElementById("btnNotif");
 function paintNotif(){const on=localStorage.getItem("fgzNotif")==="1"&&("Notification"in window)&&Notification.permission==="granted";btnNotif.classList.toggle("off",!on);btnNotif.classList.toggle("off",!on);}
