@@ -91,7 +91,10 @@ html[data-theme="light"] dialog{background:#f7fee7!important}
   <div class="card" id="loginCard" style="max-width:430px;margin:40px auto;text-align:center">
     <div style="font-weight:800;font-size:1.25rem;margin-bottom:12px">Login Admin</div>
     <input id="admEmail" type="email" placeholder="Email admin">
-    <input id="admPass" type="password" placeholder="Password">
+    <div style="position:relative">
+      <input id="admPass" type="password" placeholder="Password" style="padding-right:46px">
+      <button type="button" id="admEye" aria-label="Lihat password" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:inherit;opacity:.75;display:flex;padding:6px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
     <button class="btn" id="loginBtn" style="width:100%">Masuk</button>
     <div style="display:flex;gap:10px;margin-top:10px">
       <button class="btn ghost" id="registerBtn" style="flex:1">Daftar</button>
@@ -167,6 +170,8 @@ auth.onAuthStateChanged(u=>{
   $("logoutBtn").style.display=u?"":"none";
   if(u)load();
 });
+$("admEye").addEventListener("click",()=>{const i=$("admPass");const show=i.type==="password";i.type=show?"text":"password";$("admEye").innerHTML=show?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';i.focus();});
+["admEmail","admPass"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("loginBtn").click();}}));
 $("loginBtn").addEventListener("click",async()=>{
   try{await auth.signInWithEmailAndPassword($("admEmail").value.trim(),$("admPass").value);}
   catch(e){msg("loginMsg","Login gagal: email belum terdaftar atau password salah. Kalau belum pernah daftar, klik tombol Daftar dulu.");}
