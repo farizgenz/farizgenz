@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RizzAdult — Film Hot & Romantis</title>
+<link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#ffe9f2;background:#14030a;min-height:100dvh}
+.bg-anim{position:fixed;inset:0;z-index:-1;background:linear-gradient(120deg,#14030a,#3b0518,#7f1d3a,#be185d,#831843,#14030a);background-size:300% 300%;animation:bgMove 22s ease-in-out infinite}
+@keyframes bgMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes gradShift{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+header{position:sticky;top:0;z-index:50;background:rgba(20,3,10,.85);backdrop-filter:blur(16px) saturate(180%);border-bottom:1px solid rgba(244,114,182,.35)}
+.header-inner{display:flex;align-items:center;gap:14px;padding:12px clamp(14px,3vw,40px);flex-wrap:wrap}
+.logo{font-size:1.7rem;font-weight:900;letter-spacing:.02em;text-decoration:none;background:linear-gradient(90deg,#fda4af,#f43f5e,#fb923c,#f43f5e,#fda4af);background-size:220% 100%;animation:gradShift 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{color:#fff;-webkit-text-fill-color:#fff}
+nav{display:flex;gap:6px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+nav a{color:#ffe9f2;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;font-size:.95rem}
+nav a:hover{background:rgba(244,63,94,.2)}
+nav a.active{background:linear-gradient(90deg,#e11d48,#f97316);color:#fff}
+.search{flex:0 1 260px}
+.search input{width:100%;padding:10px 16px;border-radius:999px;border:1px solid rgba(244,114,182,.45);background:rgba(59,5,24,.7);color:#ffe9f2;font:inherit}
+main{padding:18px clamp(14px,3vw,40px) 40px}
+.hero{position:relative;border-radius:22px;overflow:hidden;min-height:min(52dvh,460px);display:flex;align-items:flex-end;background:linear-gradient(120deg,#4c0519,#9f1239 45%,#ea580c);background-size:260% 100%;animation:gradShift 14s ease-in-out infinite;box-shadow:0 20px 50px rgba(190,24,93,.4)}
+.hero-inner{padding:60px clamp(20px,4vw,56px) 34px;background:linear-gradient(transparent,rgba(20,3,10,.88));width:100%}
+.hero h1{margin:0 0 8px;font-size:clamp(1.8rem,4.5vw,3rem)}
+.hero p{margin:0 0 18px;color:#fecdd3;max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border:none;border-radius:999px;color:#fff;font-weight:800;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#e11d48,#f43f5e,#fb923c,#f43f5e,#e11d48);background-size:260% 100%;animation:gradShift 6s linear infinite;box-shadow:0 10px 26px rgba(225,29,72,.5)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.chips button{padding:8px 16px;border-radius:999px;border:1px solid rgba(244,114,182,.45);background:rgba(59,5,24,.6);color:#ffe9f2;font:inherit;font-weight:600;cursor:pointer}
+.chips button.on{background:linear-gradient(90deg,#e11d48,#f97316);color:#fff;border-color:transparent}
+section h2{margin:26px 0 14px;font-size:1.35rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:rgba(59,5,24,.55);border:1px solid rgba(244,114,182,.3);border-radius:16px;overflow:hidden;backdrop-filter:blur(12px);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(225,29,72,.4)}
+.thumb{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px}
+.thumb .play{width:54px;height:54px;border-radius:50%;background:rgba(225,29,72,.9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 8px 22px rgba(225,29,72,.6)}
+.meta{padding:12px 14px}
+.meta h3{margin:0 0 6px;font-size:1rem;line-height:1.35}
+.meta p{margin:0;color:#f9a8d4;font-size:.85rem}
+footer{text-align:center;color:#f9a8d4;padding:26px 16px 36px;font-size:.9rem}
+.age-gate{position:fixed;inset:0;z-index:200;background:rgba(10,1,5,.94);display:flex;align-items:center;justify-content:center;padding:18px}
+.age-box{max-width:440px;text-align:center;background:rgba(59,5,24,.85);border:1px solid rgba(244,114,182,.5);border-radius:22px;padding:34px 28px}
+.age-box h2{margin:0 0 10px;font-size:1.6rem}
+.age-box p{color:#fecdd3;line-height:1.6}
+.age-box .row{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(244,114,182,.5);animation:none;box-shadow:none}
+.player{position:fixed;inset:0;z-index:150;background:rgba(10,1,5,.94);display:none;align-items:center;justify-content:center;padding:18px}
+.player-box{width:min(860px,100%)}
+.player-screen{aspect-ratio:16/9;border-radius:18px;background:linear-gradient(120deg,#4c0519,#9f1239,#ea580c);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+.player h3{margin:14px 0 4px}
+.player p{margin:0;color:#f9a8d4}
+@media(max-width:760px){nav{display:none}.search{flex:1 1 100%;order:3}}
+</style></head>
+<body><div class="bg-anim"></div>
+<div class="age-gate" id="ageGate"><div class="age-box">
+  <h2>🔥 RizzAdult</h2>
+  <p>Website ini berisi konten film dewasa bertema hot &amp; romantis. Kamu harus berusia <b>18 tahun ke atas</b> untuk masuk.</p>
+  <div class="row">
+    <button class="btn" id="ageYes" type="button">Saya 18+ — Masuk</button>
+    <a class="btn ghost" href="https://farizgenz.github.io/farizgenz/">Keluar</a>
+  </div>
+</div></div>
+<header><div class="header-inner">
+  <a class="logo" href="#">Rizz<span>Adult</span></a>
+  <nav>
+    <a href="#" class="active">Beranda</a>
+    <a href="#terbaru">Terbaru</a>
+    <a href="#populer">Populer</a>
+    <a href="#kategori">Kategori</a>
+    <a href="https://farizgenz.github.io/farizgenz/">farizgenz</a>
+  </nav>
+  <div class="search"><input id="searchInput" placeholder="Cari film…"></div>
+</div></header>
+<main>
+  <div class="hero"><div class="hero-inner">
+    <h1>Film Hot &amp; Romantis Pilihan</h1>
+    <p>Koleksi film dewasa bertema cinta, gairah, dan romansa — tampil dengan desain gelap menggoda khas RizzAdult.</p>
+    <a class="btn" href="#terbaru">▶ Tonton Sekarang</a>
+  </div></div>
+  <div class="chips" id="kategori"></div>
+  <section id="terbaru"><h2>🔥 Terbaru</h2><div class="grid" id="gridNew"></div></section>
+  <section id="populer"><h2>❤️ Paling Populer</h2><div class="grid" id="gridPop"></div></section>
+</main>
+<footer>RizzAdult · bagian dari farizgenz · khusus 18+</footer>
+<div class="player" id="player"><div class="player-box">
+  <div class="player-screen"><div style="font-size:3rem">▶</div><div id="playerNote">Pemutar film — konten video akan tampil di sini setelah diupload admin.</div></div>
+  <h3 id="playerTitle"></h3><p id="playerMeta"></p>
+  <div style="margin-top:16px"><button class="btn ghost" id="playerClose" type="button">Tutup</button></div>
+</div></div>
+<script>
+const CATS=["Semua","Romantis","Hot","Drama Cinta","Pasangan","Malam Pertama","Bulan Madu"];
+const FILMS=[
+ {t:"Cinta di Bawah Lampu Kota",c:"Romantis",d:"1:42:10",v:"128 rb",g:"linear-gradient(135deg,#9f1239,#f43f5e)"},
+ {t:"Gairah Tengah Malam",c:"Hot",d:"1:28:45",v:"256 rb",g:"linear-gradient(135deg,#7f1d1d,#ea580c)"},
+ {t:"Bulan Madu Terlarang",c:"Bulan Madu",d:"1:35:02",v:"98 rb",g:"linear-gradient(135deg,#831843,#db2777)"},
+ {t:"Sentuhan Pertama",c:"Malam Pertama",d:"1:21:37",v:"174 rb",g:"linear-gradient(135deg,#881337,#fb7185)"},
+ {t:"Dua Hati Satu Ranjang",c:"Pasangan",d:"1:47:20",v:"203 rb",g:"linear-gradient(135deg,#701a2e,#f97316)"},
+ {t:"Air Mata dan Ciuman",c:"Drama Cinta",d:"1:56:11",v:"87 rb",g:"linear-gradient(135deg,#500724,#be185d)"},
+ {t:"Romansa di Tepi Pantai",c:"Romantis",d:"1:33:54",v:"141 rb",g:"linear-gradient(135deg,#9d174d,#fb923c)"},
+ {t:"Api di Balik Pintu",c:"Hot",d:"1:26:08",v:"312 rb",g:"linear-gradient(135deg,#450a0a,#dc2626)"}
+];
+let cat="Semua",query="";
+const chips=document.getElementById("kategori");
+chips.innerHTML=CATS.map(c=>'<button type="button" data-cat="'+c+'" class="'+(c===cat?"on":"")+'">'+c+'</button>').join("");
+chips.querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;chips.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));render();});
+document.getElementById("searchInput").addEventListener("input",e=>{query=e.target.value.toLowerCase();render();});
+function card(f){
+  return '<article class="card" data-title="'+f.t+'" data-meta="'+f.c+' · '+f.d+' · '+f.v+' ditonton">'
+  +'<div class="thumb" style="background:'+f.g+'"><div class="play">▶</div><span class="dur">'+f.d+'</span></div>'
+  +'<div class="meta"><h3>'+f.t+'</h3><p>'+f.c+' · '+f.v+' ditonton</p></div></article>';
+}
+function render(){
+  const list=FILMS.filter(f=>(cat==="Semua"||f.c===cat)&&f.t.toLowerCase().includes(query));
+  document.getElementById("gridNew").innerHTML=list.map(card).join("")||'<p>Tidak ada film yang cocok.</p>';
+  document.getElementById("gridPop").innerHTML=[...list].reverse().map(card).join("")||'<p>Tidak ada film yang cocok.</p>';
+  document.querySelectorAll(".card").forEach(el=>el.onclick=()=>{
+    document.getElementById("playerTitle").textContent=el.dataset.title;
+    document.getElementById("playerMeta").textContent=el.dataset.meta;
+    document.getElementById("player").style.display="flex";
+  });
+}
+render();
+document.getElementById("playerClose").onclick=()=>document.getElementById("player").style.display="none";
+document.getElementById("player").addEventListener("click",e=>{if(e.target.id==="player")e.target.style.display="none";});
+const gate=document.getElementById("ageGate");
+if(sessionStorage.getItem("rizzAdult18")==="1")gate.style.display="none";
+document.getElementById("ageYes").onclick=()=>{sessionStorage.setItem("rizzAdult18","1");gate.style.display="none";};
+</script>
+</body></html>
