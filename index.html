@@ -61,6 +61,7 @@ nav.main-menu a.active{background:#fff;color:#052e12;box-shadow:0 6px 18px rgba(
 html[data-theme="light"] .hero-dots button{background:rgba(10,122,46,.3)}
 .hero-dots button{width:10px;height:10px;border-radius:50%;border:none;padding:0;cursor:pointer;background:rgba(255,255,255,.45);transition:all .3s ease}
 .hero-dots button.on{background:#a3e635;width:26px;border-radius:999px}
+@media(max-width:760px){.hero-nav,.hero-dots{display:none!important}}
 .hero-inner{position:relative;width:100%;padding:90px clamp(20px,4vw,64px) 40px;background:linear-gradient(transparent,rgba(0,4,24,.82))}
 .hero h2{margin:0 0 6px;font-size:clamp(1.9rem,5vw,3rem);text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .hero .hero-sub{margin:0;color:#d7e4ff;font-size:clamp(1rem,2vw,1.15rem);max-width:760px;text-shadow:0 1px 10px rgba(0,0,0,.55)}
@@ -230,6 +231,10 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
     }
     restart();
     document.getElementById("jumboPrev").onclick=()=>{go(idx-1);restart();};
+    if(!box.dataset.swipe){box.dataset.swipe="1";let tx=null;
+      box.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
+      box.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40){box._go&&box._go(dx<0?1:-1);}} ,{passive:true});}
+    box._go=d=>{go(idx+d);restart();};
     document.getElementById("jumboNext").onclick=()=>{go(idx+1);restart();};
     [...dots.children].forEach((d,k)=>d.onclick=()=>{go(k);restart();});
     const single=imgs.length<2;
