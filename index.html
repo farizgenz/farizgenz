@@ -93,7 +93,22 @@ input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid 
 label{font-weight:600;font-size:.92rem}
 .lightbox{position:fixed;inset:0;background:rgba(0,2,16,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
 .lightbox img{max-width:100%;max-height:100%;border-radius:14px}
-</style></head>
+</style><style id="bodyLiquid">
+.bg-anim{overflow:hidden}
+.bg-anim::before,.bg-anim::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.bg-anim::before{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;
+background:radial-gradient(circle at 35% 35%,rgba(254,249,195,.85),rgba(163,230,53,.55) 45%,rgba(22,163,74,.25) 65%,transparent 75%);
+animation:liquidBlob1 16s ease-in-out infinite alternate}
+.bg-anim::after{width:65vmax;height:65vmax;right:-22vmax;bottom:-28vmax;
+background:radial-gradient(circle at 60% 40%,rgba(74,222,128,.8),rgba(10,122,46,.5) 50%,rgba(3,43,18,.2) 68%,transparent 78%);
+animation:liquidBlob2 20s ease-in-out infinite alternate}
+@keyframes liquidBlob1{0%{transform:translate(0,0) scale(1) rotate(0deg)}50%{transform:translate(18vmax,10vmax) scale(1.15) rotate(40deg)}100%{transform:translate(6vmax,22vmax) scale(.92) rotate(90deg)}}
+@keyframes liquidBlob2{0%{transform:translate(0,0) scale(1) rotate(0deg)}50%{transform:translate(-16vmax,-12vmax) scale(1.12) rotate(-35deg)}100%{transform:translate(-5vmax,-24vmax) scale(.95) rotate(-80deg)}}
+.card,section .card{backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%)}
+html[data-theme="light"] .bg-anim::before{background:radial-gradient(circle at 35% 35%,rgba(254,249,195,.95),rgba(190,242,100,.6) 45%,rgba(134,239,172,.35) 65%,transparent 75%)}
+html[data-theme="light"] .bg-anim::after{background:radial-gradient(circle at 60% 40%,rgba(167,243,208,.9),rgba(110,231,183,.55) 50%,rgba(220,252,231,.3) 68%,transparent 78%)}
+</style>
+</head>
 <body><div class="bg-anim"></div>
 <header><div class="header-inner">
   <a class="brand" href="#beranda">
