@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>👶 Menanti Adek Bayi</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23ffd6ec%22/><text x=%2250%22 y=%2272%22 font-size=%2262%22 text-anchor=%22middle%22>👶</text></svg>">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Baby">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-rounded,system-ui,sans-serif;color:#7a2b57;background:linear-gradient(130deg,#ffe4f1,#ffd6ec,#dbeafe,#fef9c3,#ffe4f1);background-size:300% 300%;animation:flow 20s ease-in-out infinite;min-height:100dvh}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.wrap{max-width:860px;margin:0 auto;padding:26px 16px 60px}
+.hero{text-align:center;padding:26px 10px 8px}
+.baby-emoji{font-size:76px;display:inline-block;animation:floaty 3.5s ease-in-out infinite}
+h1{margin:8px 0 4px;font-size:clamp(1.9rem,7vw,3rem);color:#9d2468}
+.sub{font-size:1.05rem;color:#c04a8a}
+.card{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(14px);border-radius:26px;padding:22px;margin:18px 0;box-shadow:0 14px 36px rgba(190,80,140,.18)}
+.card h2{margin:0 0 14px;color:#9d2468;font-size:1.3rem}
+.grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.box{flex:1;min-width:70px;background:rgba(255,255,255,.85);border-radius:20px;padding:16px 6px;text-align:center;box-shadow:inset 0 1px 0 #fff}
+.num{font-size:clamp(1.9rem,8vw,3rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.lab{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#a06a8a;margin-top:6px;font-weight:700}
+.center{text-align:center}
+.bar{height:20px;background:rgba(255,255,255,.85);border-radius:999px;overflow:hidden;margin:12px 0 8px}
+.bar>div{height:100%;border-radius:999px;background:linear-gradient(90deg,#f9a8d4,#db2777,#7c3aed,#0284c7);transition:width 1s ease}
+label{display:block;font-weight:700;margin:12px 0 5px;font-size:.95rem}
+input,textarea,select{width:100%;padding:12px;border-radius:14px;border:1px solid #f3b8d4;background:#fff;font:inherit;color:#7a2b57}
+button{padding:13px 20px;border:none;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#f9a8d4,#db2777);color:#fff;box-shadow:0 8px 20px rgba(219,39,119,.35)}
+button:active{transform:scale(.97)}
+button.ghost{background:#fff;color:#db2777;border:2px solid #f9a8d4;box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:rgba(255,255,255,.8);border-radius:16px;margin:8px 0;cursor:pointer}
+.check input{width:auto;margin-top:3px;transform:scale(1.3)}
+.check.done span{text-decoration:line-through;opacity:.55}
+.kick-num{font-size:3.4rem;font-weight:800;color:#db2777;line-height:1}
+.big-btn{width:130px;height:130px;border-radius:50%;font-size:1.05rem;background:radial-gradient(circle at 32% 28%,#fff0f7,#f9a8d4 55%,#db2777)}
+.note{font-size:.92rem;color:#a06a8a}
+ul.tips{margin:0;padding-left:20px;line-height:1.75}
+.journal-item{background:rgba(255,255,255,.85);border-radius:16px;padding:12px 14px;margin:10px 0}
+.journal-item small{color:#a06a8a}
+.name-chip{display:inline-block;background:#fff;border:2px solid #f9a8d4;color:#9d2468;border-radius:999px;padding:8px 16px;margin:4px;font-weight:700;cursor:pointer}
+.name-chip.fav{background:linear-gradient(90deg,#f9a8d4,#db2777);color:#fff;border-color:transparent}
+footer{text-align:center;color:#c04a8a;padding:10px}
+</style></head><body>
+<div class="wrap">
+  <div class="hero">
+    <div class="baby-emoji">👶</div>
+    <h1 id="heroTitle">Menanti Adek Bayi 💕</h1>
+    <div class="sub" id="heroSub">🌸 Sehat-sehat ya, Bunda &amp; Adek Bayi 🤍</div>
+  </div>
+
+  <div class="card center">
+    <h2>⏳ Countdown Lahiran</h2>
+    <div class="sub" id="weeksText"></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="box"><div class="num" id="d" style="color:#db2777">0</div><div class="lab">Hari</div></div>
+      <div class="box"><div class="num" id="h" style="color:#7c3aed">00</div><div class="lab">Jam</div></div>
+      <div class="box"><div class="num" id="m" style="color:#0284c7">00</div><div class="lab">Menit</div></div>
+      <div class="box"><div class="num" id="s" style="color:#059669">00</div><div class="lab">Detik</div></div>
+    </div>
+    <div class="bar"><div id="progBar" style="width:0%"></div></div>
+    <div class="note" id="progText"></div>
+    <div class="note" id="hplText" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card">
+    <h2>⚙️ Atur Nama &amp; HPL</h2>
+    <label>Nama / panggilan bayi</label>
+    <input id="inName" placeholder="Contoh: Adek Bayi">
+    <label>Tanggal HPL (hari perkiraan lahir)</label>
+    <input id="inHpl" type="datetime-local">
+    <div class="row" style="margin-top:16px"><button id="saveBtn" type="button">💾 Simpan</button></div>
+    <div class="note" id="saveMsg" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card center">
+    <h2>🍓 Ukuran Adek Bayi Minggu Ini</h2>
+    <div style="font-size:64px" id="fruitEmoji">🍓</div>
+    <div class="sub" id="fruitText"></div>
+    <div class="note">Perkiraan umum berdasarkan usia kehamilan dari HPL — bukan pengganti pemeriksaan dokter/bidan ya.</div>
+  </div>
+
+  <div class="card center">
+    <h2>🦶 Hitung Tendangan</h2>
+    <div class="kick-num" id="kickNum">0</div>
+    <div class="note" id="kickInfo">Ketuk tombol tiap Adek menendang</div>
+    <div style="margin:18px 0"><button class="big-btn" id="kickBtn" type="button">🦶<br>Tendang!</button></div>
+    <div class="row">
+      <button class="ghost" id="kickReset" type="button">↺ Ulangi sesi</button>
+    </div>
+    <div class="note" style="margin-top:12px">Umumnya 10 gerakan dalam 2 jam adalah tanda baik. Kalau gerakan jauh berkurang dari biasanya, segera hubungi dokter/bidan.</div>
+  </div>
+
+  <div class="card">
+    <h2>🎒 Checklist Persiapan Lahiran</h2>
+    <div id="checkList"></div>
+    <div class="row" style="margin-top:12px">
+      <input id="newCheck" placeholder="Tambah keperluan lain…">
+      <button id="addCheck" type="button" style="flex:0 0 auto">➕ Tambah</button>
+    </div>
+    <div class="note" id="checkProg" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h2>💖 Ide Nama Bayi</h2>
+    <div class="note">Ketuk nama untuk menandai favorit ⭐</div>
+    <div id="nameList" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:12px">
+      <input id="newName" placeholder="Tambah ide nama…">
+      <button id="addName" type="button" style="flex:0 0 auto">➕ Tambah</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📔 Jurnal Kehamilan</h2>
+    <textarea id="journalText" rows="3" placeholder="Tulis momen hari ini… contoh: Adek nendang kencang pas dengar musik 🎵"></textarea>
+    <div class="row" style="margin-top:12px"><button id="addJournal" type="button">💾 Simpan Jurnal</button></div>
+    <div id="journalList" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2>🌷 Tips Menanti Lahiran</h2>
+    <ul class="tips">
+      <li>🧘‍♀️ Latihan napas dan jalan santai membantu tubuh siap melahirkan.</li>
+      <li>🎒 Siapkan tas rumah sakit sejak minggu ke-36, taruh dekat pintu.</li>
+      <li>📄 Siapkan dokumen: KTP, KK, kartu BPJS/asuransi, buku KIA.</li>
+      <li>🚗 Tentukan rute dan kendaraan ke rumah sakit/bidan dari sekarang.</li>
+      <li>💧 Cukupi air minum dan istirahat, jangan angkat yang berat-berat.</li>
+      <li>📞 Simpan nomor dokter/bidan dan rumah sakit di kontak favorit.</li>
+      <li>⚠️ Segera ke fasilitas kesehatan bila ada perdarahan, air ketuban rembes, nyeri hebat, atau gerakan bayi jauh berkurang.</li>
+    </ul>
+  </div>
+
+  <footer>👶🍼 Dibuat dengan 💕 untuk menyambut Adek Bayi 🧸</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const store=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||"null"):localStorage.setItem(k,JSON.stringify(v));
+let cfg=store("babyCfg")||{name:"Adek Bayi",hpl:"2027-03-15T08:00"};
+
+const FRUITS=[[4,"🌱","sebesar biji wijen"],[6,"🫘","sebesar kacang polong"],[8,"🍇","sebesar buah anggur"],[10,"🍓","sebesar stroberi"],[12,"🍋","sebesar jeruk nipis"],[14,"🍑","sebesar buah persik"],[16,"🥑","sebesar alpukat"],[18,"🫑","sebesar paprika"],[20,"🍌","sepanjang pisang"],[22,"🌽","sepanjang jagung"],[24,"🍆","sebesar terong"],[26,"🥬","sebesar selada"],[28,"🍆","sebesar terong besar"],[30,"🥥","sebesar kelapa"],[32,"🍍","sebesar nanas"],[34,"🍈","sebesar melon"],[36,"🥬","sebesar selada romaine"],[38,"🎃","sebesar labu kecil"],[40,"🍉","sebesar semangka kecil"]];
+
+function apply(){
+  $("heroTitle").textContent="Menanti "+cfg.name+" 💕";
+  document.title="👶 Menanti "+cfg.name;
+  $("inName").value=cfg.name;$("inHpl").value=cfg.hpl;
+  const t=new Date(cfg.hpl);
+  $("hplText").textContent=isNaN(t)?"":"HPL: "+t.toLocaleString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function tick(){
+  const target=new Date(cfg.hpl);
+  let diff=target-new Date();
+  const lahir=diff<=0;
+  if(diff<0)diff=0;
+  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+  $("d").textContent=d;$("h").textContent=String(h).padStart(2,"0");
+  $("m").textContent=String(m).padStart(2,"0");$("s").textContent=String(s).padStart(2,"0");
+  if(lahir){$("weeksText").textContent="🎉👶 Sudah lahir! Selamat datang, "+cfg.name+" 💖";}
+  else $("weeksText").textContent="🌸 "+Math.floor(d/7)+" minggu "+(d%7)+" hari lagi 🌸";
+  // usia kehamilan: 40 minggu sebelum HPL
+  const total=280*864e5, lewat=total-diff;
+  const pct=Math.max(0,Math.min(100,lewat/total*100));
+  $("progBar").style.width=pct+"%";
+  const usiaHari=Math.max(0,Math.floor(lewat/864e5));
+  const usiaMinggu=Math.floor(usiaHari/7);
+  $("progText").textContent="Usia kehamilan ± "+usiaMinggu+" minggu "+(usiaHari%7)+" hari ("+pct.toFixed(1).replace(".",",")+"% perjalanan)";
+  let f=FRUITS[0];
+  for(const x of FRUITS)if(usiaMinggu>=x[0])f=x;
+  $("fruitEmoji").textContent=f[1];
+  $("fruitText").textContent=cfg.name+" sekarang kira-kira "+f[2]+" "+f[1];
+}
+$("saveBtn").onclick=()=>{
+  if(!$("inName").value.trim()||!$("inHpl").value){$("saveMsg").textContent="Isi nama dan HPL-nya dulu ya.";return;}
+  cfg={name:$("inName").value.trim(),hpl:$("inHpl").value};
+  store("babyCfg",cfg);apply();tick();
+  $("saveMsg").textContent="Tersimpan ✓ Countdown langsung menyesuaikan.";
+};
+
+/* tendangan */
+let kicks=store("babyKicks")||{count:0,start:null};
+function paintKicks(){
+  $("kickNum").textContent=kicks.count;
+  if(kicks.start){
+    const mins=Math.max(1,Math.round((Date.now()-kicks.start)/6e4));
+    $("kickInfo").textContent=kicks.count+" tendangan dalam ± "+mins+" menit sesi ini";
+  }else $("kickInfo").textContent="Ketuk tombol tiap Adek menendang";
+}
+$("kickBtn").onclick=()=>{
+  if(!kicks.start)kicks.start=Date.now();
+  kicks.count++;store("babyKicks",kicks);paintKicks();
+  if(navigator.vibrate)navigator.vibrate(30);
+};
+$("kickReset").onclick=()=>{kicks={count:0,start:null};store("babyKicks",kicks);paintKicks();};
+
+/* checklist */
+const DEFAULT_CHECKS=["🎒 Tas rumah sakit siap","📄 KTP, KK, BPJS & buku KIA","👶 Baju bayi 3–5 set","🧦 Sarung tangan, kaki & topi bayi","🍼 Popok newborn","🧣 Selimut bayi","👗 Baju ganti Bunda","🧴 Perlengkapan mandi Bunda","📱 Charger HP & power bank","🚗 Kendaraan & rute ke RS siap","💰 Dana darurat persalinan","👨‍👩‍👧 Pendamping persalinan siap"];
+let checks=store("babyChecks")||DEFAULT_CHECKS.map(t=>({t,done:false}));
+function paintChecks(){
+  $("checkList").innerHTML=checks.map((c,i)=>
+    '<label class="check'+(c.done?" done":"")+'"><input type="checkbox" data-i="'+i+'"'+(c.done?" checked":"")+'><span>'+c.t.replace(/</g,"&lt;")+'</span></label>').join("");
+  document.querySelectorAll("#checkList input").forEach(el=>el.onchange=()=>{
+    checks[+el.dataset.i].done=el.checked;store("babyChecks",checks);paintChecks();
+  });
+  const done=checks.filter(c=>c.done).length;
+  $("checkProg").textContent="✅ "+done+" dari "+checks.length+" persiapan selesai"+(done===checks.length&&checks.length?" — semua siap, tinggal menunggu Adek! 🎉":"");
+}
+$("addCheck").onclick=()=>{
+  const v=$("newCheck").value.trim();if(!v)return;
+  checks.push({t:v,done:false});store("babyChecks",checks);
+  $("newCheck").value="";paintChecks();
+};
+
+/* nama */
+let names=store("babyNames")||[{t:"Aira",fav:false},{t:"Nara",fav:false},{t:"Kirana",fav:false},{t:"Arka",fav:false},{t:"Raka",fav:false},{t:"Zayn",fav:false},{t:"Alea",fav:false},{t:"Bima",fav:false}];
+function paintNames(){
+  $("nameList").innerHTML=names.map((n,i)=>'<span class="name-chip'+(n.fav?" fav":"")+'" data-i="'+i+'">'+(n.fav?"⭐ ":"")+n.t.replace(/</g,"&lt;")+'</span>').join("");
+  document.querySelectorAll(".name-chip").forEach(el=>el.onclick=()=>{
+    const n=names[+el.dataset.i];n.fav=!n.fav;store("babyNames",names);paintNames();
+  });
+}
+$("addName").onclick=()=>{
+  const v=$("newName").value.trim();if(!v)return;
+  names.push({t:v,fav:false});store("babyNames",names);
+  $("newName").value="";paintNames();
+};
+
+/* jurnal */
+let journal=store("babyJournal")||[];
+function paintJournal(){
+  $("journalList").innerHTML=journal.length?journal.map(j=>
+    '<div class="journal-item"><small>'+new Date(j.at).toLocaleString("id-ID",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})+'</small><div>'+j.text.replace(/</g,"&lt;")+'</div></div>').join("")
+    :'<div class="note">Belum ada jurnal. Tulis momen pertamamu di atas ya 💕</div>';
+}
+$("addJournal").onclick=()=>{
+  const v=$("journalText").value.trim();if(!v)return;
+  journal.unshift({text:v,at:Date.now()});store("babyJournal",journal);
+  $("journalText").value="";paintJournal();
+};
+
+apply();tick();setInterval(tick,1000);
+paintKicks();paintChecks();paintNames();paintJournal();
+</script></body></html>
