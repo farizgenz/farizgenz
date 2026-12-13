@@ -472,4 +472,16 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
   tick();setInterval(tick,1000);
 })();
 </script>
+<script id="autoRefreshHome">
+(function(){
+  var hiddenAt=0;
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){hiddenAt=Date.now();}
+    else if(hiddenAt && Date.now()-hiddenAt>60000){location.reload();}
+  });
+  window.addEventListener("pageshow",function(e){
+    if(e.persisted){location.reload();}
+  });
+})();
+</script>
 </body></html>
