@@ -490,4 +490,38 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
   });
 })();
 </script>
+<style id="clearXCss">
+.clearx-wrap{position:relative;display:block;width:100%}
+.clearx-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:none;background:rgba(128,128,128,.35);color:#fff;font-size:15px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:5;padding:0}
+.clearx-btn:hover{background:rgba(220,38,38,.75)}
+.clearx-wrap.has-val .clearx-btn{display:flex}
+.clearx-wrap input,.clearx-wrap textarea{padding-right:44px!important}
+.clearx-wrap.has-eye .clearx-btn{right:46px}
+.clearx-wrap.has-eye input{padding-right:80px!important}
+textarea+.clearx-btn{top:18px;transform:none}
+</style>
+<script id="clearXJs">
+(function(){
+function pasang(el){
+if(el.dataset.clearx)return;
+var tipe=(el.getAttribute("type")||"text").toLowerCase();
+if(["hidden","checkbox","radio","file","submit","button","range","color"].indexOf(tipe)>=0)return;
+el.dataset.clearx="1";
+var wrap=document.createElement("span");wrap.className="clearx-wrap";
+el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
+if(wrap.parentNode&&wrap.parentNode.querySelector&&wrap.parentNode.querySelector(".eye,[id*=Eye],[id*=eye]"))wrap.classList.add("has-eye");
+var btn=document.createElement("button");btn.type="button";btn.className="clearx-btn";btn.textContent="✕";btn.title="Hapus semua";
+wrap.appendChild(btn);
+function cek(){wrap.classList.toggle("has-val",!!el.value);}
+el.addEventListener("input",cek);el.addEventListener("change",cek);cek();
+btn.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();
+el.value="";cek();el.dispatchEvent(new Event("input",{bubbles:true}));
+el.dispatchEvent(new Event("change",{bubbles:true}));el.focus();});
+}
+function scan(){document.querySelectorAll("input,textarea").forEach(pasang);}
+scan();
+new MutationObserver(function(){scan();}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(scan,1500);
+})();
+</script>
 </body></html>
