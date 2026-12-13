@@ -447,7 +447,8 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
     const day=days[di%days.length];
     $("histHarian").innerHTML='<h3 style="margin:0 0 4px">🌿 History Acak Agenda Harian</h3>'
       +'<div style="font-weight:800;margin-bottom:10px">'+fmtDate(day.date)+' · '+day.list.length+' kegiatan selesai</div>'
-      +day.list.map(x=>'<div style="padding:9px 12px;background:rgba(255,255,255,.55);border-radius:14px;margin:7px 0">✅ <b>'+esc(x.title)+'</b>'+(x.start?' <small>'+esc(x.start)+(x.end?"–"+esc(x.end):"")+'</small>':"")+(x.cat?' <small>· '+esc(x.cat)+'</small>':"")+'</div>').join("");
+      +day.list.slice(0,2).map(x=>'<div style="padding:9px 12px;background:rgba(255,255,255,.55);border-radius:14px;margin:7px 0">✅ <b>'+esc(x.title)+'</b>'+(x.start?' <small>'+esc(x.start)+(x.end?"–"+esc(x.end):"")+'</small>':"")+(x.cat?' <small>· '+esc(x.cat)+'</small>':"")+'</div>').join("")
+      +(day.list.length>2?'<div style="text-align:center;font-weight:700;margin-top:10px">+'+(day.list.length-2)+' data lagi di agenda hari ini, buka Agenda untuk melihat semuanya</div>':"");
   }
   // kendaraan servis
   const vehicles={};
@@ -461,7 +462,8 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
     const type=list[0].type==="mobil"?"🚗":"🏍️";
     $("histServis").innerHTML='<h3 style="margin:0 0 4px">🔧 History Acak Agenda Servis</h3>'
       +'<div style="font-weight:800;margin-bottom:10px">'+type+' '+esc(name)+' · '+list.length+' kali servis</div>'
-      +list.map(sv=>'<div style="padding:9px 12px;background:rgba(255,255,255,.55);border-radius:14px;margin:7px 0">🔧 <b>'+esc(sv.details||"Servis")+'</b><br><small>'+(sv.date?fmtDate(sv.date):"")+(sv.km?" · "+Number(sv.km).toLocaleString("id-ID")+" km":"")+(sv.place?" · di "+esc(sv.place):"")+'</small></div>').join("");
+      +list.slice(0,2).map(sv=>'<div style="padding:9px 12px;background:rgba(255,255,255,.55);border-radius:14px;margin:7px 0">🔧 <b>'+esc(sv.details||"Servis")+'</b><br><small>'+(sv.date?fmtDate(sv.date):"")+(sv.km?" · "+Number(sv.km).toLocaleString("id-ID")+" km":"")+(sv.place?" · di "+esc(sv.place):"")+'</small></div>').join("")
+      +(list.length>2?'<div style="text-align:center;font-weight:700;margin-top:10px">+'+(list.length-2)+' data lagi untuk '+esc(name)+', buka Agenda Servis untuk melihat semuanya</div>':"");
   }
   paintHarian();paintServis();
   setInterval(()=>{if(days.length>1){di=Math.floor(Math.random()*days.length);paintHarian();}
