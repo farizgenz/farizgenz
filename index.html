@@ -206,6 +206,11 @@ html[data-theme="light"] .site-subtagline{background:linear-gradient(100deg,#1a1
     <div class="card" id="histServis"><p class="empty">Memuat history agenda servis…</p></div>
     <div style="text-align:center;margin-top:16px"><a href="https://farizgenz.github.io/agenda-fariz/" style="display:inline-block;padding:12px 28px;border-radius:999px;background:linear-gradient(90deg,#16a34a,#65a30d);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(22,163,74,.35)">📅 Buka Agenda</a></div>
   </section>
+  <section id="produkStok">
+    <h2 class="sec">📦 Produk StokFariz</h2>
+    <div class="card" id="produkAcak" style="max-width:420px;margin:0 auto;text-align:center"><p class="empty">Memuat produk…</p></div>
+    <div style="text-align:center;margin-top:14px"><a class="btn" href="https://farizgenz.github.io/stok/" style="display:inline-block;text-decoration:none">📦 Lihat Produk Lainnya</a></div>
+  </section>
   <section id="galeri">
     <h2 class="sec">Galeri</h2>
     <div class="gallery" id="galleryGrid"><p class="empty">Memuat galeri…</p></div>
@@ -522,6 +527,26 @@ function scan(){document.querySelectorAll("input,textarea").forEach(pasang);}
 scan();
 new MutationObserver(function(){scan();}).observe(document.documentElement,{childList:true,subtree:true});
 setInterval(scan,1500);
+})();
+
+(function(){
+var produk=[],idx=-1;
+function lama(ms){var d=Math.floor(ms/864e5);if(d<1)return"hari ini";if(d<30)return d+" hari";var b=Math.floor(d/30);if(b<12)return b+" bulan "+(d%30)+" hari";return Math.floor(b/12)+" tahun "+(b%12)+" bulan";}
+function tampil(){
+var el=document.getElementById("produkAcak");if(!el)return;
+if(!produk.length){el.innerHTML='<p class="empty">Belum ada produk di StokFariz.</p>';return;}
+var n;do{n=Math.floor(Math.random()*produk.length);}while(produk.length>1&&n===idx);idx=n;
+var v=produk[idx];
+var akhir=v.status==="rusak"?(v.rusakAt||Date.now()):v.status==="habis"?(v.habAt||Date.now()):Date.now();
+var status=v.status==="rusak"?"🔴 Rusak":v.status==="habis"?"⚪ Sudah habis":"🟢 Dipakai";
+el.innerHTML=(v.foto?'<img src="'+v.foto+'" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin-bottom:10px">':"")
++'<h3 style="margin:4px 0">'+v.nama+(v.ukuran?' <small style="opacity:.75">'+v.ukuran+'</small>':"")+'</h3>'
++'<div>'+status+(v.kategori?' · 🏷️ '+v.kategori:"")+'</div>'
++'<div style="font-weight:800;margin-top:6px">Sudah dipakai '+lama(akhir-(v.beliAt||Date.now()))+'</div>';}
+fetch("https://agenda-fariz-default-rtdb.asia-southeast1.firebasedatabase.app/stokSite/items.json")
+.then(function(r){return r.json();})
+.then(function(d){produk=Object.values(d||{});tampil();setInterval(tampil,5000);})
+.catch(function(){var el=document.getElementById("produkAcak");if(el)el.innerHTML='<p class="empty">Produk belum bisa dimuat.</p>';});
 })();
 </script>
 </body></html>
