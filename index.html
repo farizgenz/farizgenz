@@ -108,6 +108,28 @@ animation:liquidBlob2 20s ease-in-out infinite alternate}
 html[data-theme="light"] .bg-anim::before{background:radial-gradient(circle at 35% 35%,rgba(254,249,195,.95),rgba(190,242,100,.6) 45%,rgba(134,239,172,.35) 65%,transparent 75%)}
 html[data-theme="light"] .bg-anim::after{background:radial-gradient(circle at 60% 40%,rgba(167,243,208,.9),rgba(110,231,183,.55) 50%,rgba(220,252,231,.3) 68%,transparent 78%)}
 </style>
+<style id="clockBarCss">
+#clockBar{position:relative;overflow:hidden;margin:14px clamp(14px,3vw,40px) 0;padding:16px 20px;border-radius:24px;text-align:center;
+background:linear-gradient(120deg,rgba(3,43,18,.85),rgba(10,122,46,.75),rgba(163,230,53,.65),rgba(10,122,46,.75),rgba(3,43,18,.85));
+background-size:300% 300%;animation:clockFlow 12s ease-in-out infinite;
+border:1px solid rgba(190,242,100,.55);box-shadow:0 14px 34px rgba(10,122,46,.35),inset 0 1px 0 rgba(255,255,255,.35);
+backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);color:#fff}
+#clockBar::before,#clockBar::after{content:"";position:absolute;border-radius:50%;filter:blur(28px);pointer-events:none}
+#clockBar::before{width:180px;height:180px;left:-40px;top:-90px;background:radial-gradient(circle,rgba(254,249,195,.95),rgba(163,230,53,.5) 55%,transparent 75%);animation:clockBlob1 9s ease-in-out infinite alternate}
+#clockBar::after{width:160px;height:160px;right:-30px;bottom:-90px;background:radial-gradient(circle,rgba(74,222,128,.95),rgba(22,163,74,.5) 55%,transparent 75%);animation:clockBlob2 11s ease-in-out infinite alternate}
+@keyframes clockFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes clockBlob1{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,26px) scale(1.25)}}
+@keyframes clockBlob2{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,-24px) scale(1.2)}}
+#clockDate{position:relative;z-index:1;font-weight:700;letter-spacing:.06em;font-size:clamp(.95rem,3.4vw,1.15rem);text-shadow:0 2px 10px rgba(0,0,0,.35)}
+#clockTime{position:relative;z-index:1;font-weight:800;font-size:clamp(1.9rem,8vw,3rem);line-height:1.15;letter-spacing:.04em;font-variant-numeric:tabular-nums;
+background:linear-gradient(90deg,#fff,#fef9c3,#bef264,#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:clockShine 6s linear infinite;filter:drop-shadow(0 3px 12px rgba(0,0,0,.35))}
+@keyframes clockShine{to{background-position:220% 0}}
+#clockTime .colon{animation:clockBlink 1s steps(1) infinite}
+@keyframes clockBlink{50%{opacity:.25}}
+html[data-theme="light"] #clockBar{background:linear-gradient(120deg,rgba(220,252,231,.9),rgba(187,247,208,.85),rgba(254,249,195,.9),rgba(187,247,208,.85),rgba(220,252,231,.9));background-size:300% 300%;border-color:rgba(74,222,128,.6);color:#14532d;box-shadow:0 14px 34px rgba(22,163,74,.22),inset 0 1px 0 rgba(255,255,255,.8)}
+html[data-theme="light"] #clockDate{text-shadow:none}
+html[data-theme="light"] #clockTime{background:linear-gradient(90deg,#14532d,#16a34a,#a3e635,#14532d);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;filter:none}
+</style>
 </head>
 <body><div class="bg-anim"></div>
 <header><div class="header-inner">
@@ -130,6 +152,7 @@ html[data-theme="light"] .bg-anim::after{background:radial-gradient(circle at 60
     <button class="icon-circle" id="btnSound" type="button" title="Suara klik on/off" aria-label="Suara klik"><svg class="ic-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg></button>
   </div>
 </div></header>
+<div id="clockBar"><div id="clockDate">—</div><div id="clockTime">--:--:--</div></div>
 <div class="toast" id="toast"></div>
 <div class="fab-menu"><button id="fabMenuBtn" type="button" aria-label="Semua Menu"><svg class="ic-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div>
 <div class="menu-sheet" id="menuSheet"><div class="sheet">
@@ -432,6 +455,21 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
   paintHarian();paintServis();
   setInterval(()=>{if(days.length>1){di=Math.floor(Math.random()*days.length);paintHarian();}
     if(vnames.length>1){vi=Math.floor(Math.random()*vnames.length);paintServis();}},5000);
+})();
+</script>
+<script>
+(function(){
+  var hari=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  var bulan=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  function pad(n){return String(n).padStart(2,"0");}
+  function tick(){
+    var d=new Date();
+    var elD=document.getElementById("clockDate"),elT=document.getElementById("clockTime");
+    if(!elD||!elT)return;
+    elD.textContent=hari[d.getDay()]+", "+d.getDate()+" "+bulan[d.getMonth()]+" "+d.getFullYear();
+    elT.innerHTML=pad(d.getHours())+'<span class="colon">:</span>'+pad(d.getMinutes())+'<span class="colon">:</span>'+pad(d.getSeconds())+' <span style="font-size:.42em;letter-spacing:.14em">WIB</span>';
+  }
+  tick();setInterval(tick,1000);
 })();
 </script>
 </body></html>
