@@ -101,6 +101,16 @@ animation:liquidBlob2 20s ease-in-out infinite alternate}
 html[data-theme="light"] .bg-anim::before{background:radial-gradient(circle at 35% 35%,rgba(254,249,195,.95),rgba(190,242,100,.6) 45%,rgba(134,239,172,.35) 65%,transparent 75%)}
 html[data-theme="light"] .bg-anim::after{background:radial-gradient(circle at 60% 40%,rgba(167,243,208,.9),rgba(110,231,183,.55) 50%,rgba(220,252,231,.3) 68%,transparent 78%)}
 </style>
+<style id="adminCardsCss">
+.admin-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.admin-card{display:block;text-decoration:none;color:inherit;text-align:center;padding:20px 12px;border-radius:20px;
+background:linear-gradient(145deg,rgba(163,230,53,.22),rgba(254,249,195,.14));border:1px solid rgba(163,230,53,.5);
+backdrop-filter:blur(12px);transition:transform .18s,box-shadow .18s}
+.admin-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(22,163,74,.35)}
+.admin-card .ic{font-size:2.1rem;display:block;margin-bottom:8px}
+.admin-card b{display:block}
+.admin-card small{opacity:.75}
+</style>
 </head>
 <body><div class="bg-anim"></div>
 <header><div style="text-align:center;width:100%">
@@ -130,6 +140,14 @@ html[data-theme="light"] .bg-anim::after{background:radial-gradient(circle at 60
     <div class="msg" id="loginMsg"></div>
   </div>
   <div id="panel" style="display:none">
+    <section><h2 class="sec">🗂️ Semua Admin Web Saya</h2><div class="admin-cards" id="adminCards">
+      <a class="admin-card" href="https://farizgenz.github.io/agenda-fariz/"><span class="ic">📅</span><b>Agenda Fariz</b><small>login di webnya</small></a>
+      <a class="admin-card" href="https://farizgenz.github.io/baby/admin.html"><span class="ic">👶</span><b>Admin Baby</b><small>countdown &amp; jurnal</small></a>
+      <a class="admin-card" href="https://farizgenz.github.io/guitariz/admin.html"><span class="ic">🎸</span><b>Admin Guitariz</b><small>chord gitar</small></a>
+      <a class="admin-card" href="https://farizgenz.github.io/rizzadult/admin.html"><span class="ic">🔥</span><b>Admin RizzAdult</b><small>film &amp; artis</small></a>
+      <a class="admin-card" href="https://farizgenz.github.io/stok/"><span class="ic">📦</span><b>StokFariz</b><small>login di webnya</small></a>
+      <a class="admin-card" href="https://skb25.my.id"><span class="ic">🏫</span><b>SKB 25</b><small>skb25.my.id</small></a>
+    </div></section>
     <section><h2 class="sec">🖼️ Logo Header</h2><div class="card">
       <img class="preview" id="logoPrev" style="width:96px;height:96px;object-fit:cover;display:none">
       <label>Upload logo baru</label><input type="file" id="logoFile" accept="image/*">
