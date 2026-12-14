@@ -134,52 +134,56 @@ html[data-theme="light"] #clockTime{background:linear-gradient(90deg,#14532d,#16
 html[data-theme="light"] .site-tagline{background:linear-gradient(100deg,#1a1a1a 0%,#3a2c00 22%,#b8860b 42%,#ffd700 52%,#8a6508 62%,#2a2000 78%,#1a1a1a 100%);background-size:220% 100%;animation:gradShift 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(120,80,0,.45);filter:drop-shadow(0 2px 3px rgba(120,80,0,.3))}
 html[data-theme="light"] .site-subtagline{background:linear-gradient(100deg,#1a1a1a,#8a6508 45%,#b8860b 60%,#1a1a1a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 </style>
-<style id="splashAnim">
-#splashGate{overflow:hidden}
-#splashGate::before,#splashGate::after{content:"";position:absolute;border-radius:50%;filter:blur(50px);opacity:.75;pointer-events:none}
-#splashGate::before{width:56vmax;height:56vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,#fef9c3,#a3e635 55%,transparent 72%);animation:splashBlob1 9s ease-in-out infinite alternate}
-#splashGate::after{width:48vmax;height:48vmax;right:-16vmax;bottom:-20vmax;background:radial-gradient(circle,#4ade80,#0a7a2e 55%,transparent 72%);animation:splashBlob2 11s ease-in-out infinite alternate}
-@keyframes splashBlob1{to{transform:translate(16vmax,12vmax) scale(1.25) rotate(40deg)}}
-@keyframes splashBlob2{to{transform:translate(-14vmax,-10vmax) scale(1.3) rotate(-35deg)}}
-#splashGate>*{position:relative;z-index:1;animation:splashRise .9s cubic-bezier(.22,1,.36,1) both}
-#splashGate>*:nth-child(2){animation-delay:.15s}
-#splashGate>*:nth-child(3){animation-delay:.3s}
-#splashGate>*:nth-child(4){animation-delay:.45s}
-#splashGate>*:nth-child(5){animation-delay:.6s}
-@keyframes splashRise{from{opacity:0;transform:translateY(46px) scale(.94)}to{opacity:1;transform:none}}
-#splashLogo{animation:splashRise .9s cubic-bezier(.22,1,.36,1) both,splashFloat 3.2s ease-in-out .9s infinite,splashRing 2.4s ease-out infinite}
-@keyframes splashFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@keyframes splashRing{0%{box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 0 34px rgba(255,255,255,0)}}
-#splashEnter{animation:splashRise .9s cubic-bezier(.22,1,.36,1) .6s both,splashPulse 1.8s ease-in-out 1.6s infinite;transition:transform .25s}
-#splashEnter:hover{transform:scale(1.07)}
-@keyframes splashPulse{0%,100%{box-shadow:0 16px 40px rgba(0,0,0,.3),0 0 0 0 rgba(255,255,255,.5)}50%{box-shadow:0 16px 40px rgba(0,0,0,.3),0 0 0 16px rgba(255,255,255,0)}}
-.splash-leaf{position:absolute;z-index:0;pointer-events:none;opacity:.85;animation:splashFall linear infinite}
-@keyframes splashFall{from{transform:translateY(-8vh) rotate(0)}to{transform:translateY(112vh) rotate(340deg)}}
-</style>
+
 </head>
-<body><div id="splashGate" style="position:fixed;inset:0;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:linear-gradient(135deg,#052e16,#0a7a2e,#17b845,#a3e635,#fef9c3);background-size:260% 260%;animation:gradShift 10s ease-in-out infinite;transition:opacity .7s ease,transform .7s ease">
-<div id="splashLogo" style="width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:3.4rem;font-weight:900;color:#0a7a2e;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)">F</div>
-<div style="font-size:clamp(2rem,7vw,3.4rem);font-weight:900;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.35)">farizgenz</div>
-<div style="color:#fff;font-weight:700;opacity:.95">Website Fariz Fadhlillah</div>
-<div style="color:#fff;opacity:.85">Websitenya orang ganteng dan baik hati</div>
-<button id="splashEnter" type="button" style="margin-top:10px;border:0;cursor:pointer;padding:15px 44px;border-radius:999px;font-size:1.05rem;font-weight:900;color:#052e16;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.3)">Masuk Website →</button>
+<body><style id="introCss">
+#introGate{position:fixed;inset:0;z-index:9998;overflow:hidden;cursor:pointer;
+background:radial-gradient(circle at 20% 15%,rgba(163,230,53,.35),transparent 45%),radial-gradient(circle at 85% 80%,rgba(254,249,195,.5),transparent 45%),linear-gradient(160deg,#f0fdf4,#ecfccb 55%,#fefce8);
+background-image:radial-gradient(rgba(10,122,46,.16) 1.2px,transparent 1.3px),radial-gradient(circle at 20% 15%,rgba(163,230,53,.35),transparent 45%),linear-gradient(160deg,#f0fdf4,#ecfccb 55%,#fefce8);
+background-size:22px 22px,100% 100%,100% 100%;transition:opacity .65s ease,transform .65s ease}
+.intro-card{position:absolute;background:rgba(255,255,255,.94);border-radius:22px;padding:16px 18px;
+box-shadow:0 22px 50px rgba(5,46,22,.18);color:#14532d;opacity:0;will-change:transform,opacity}
+.intro-card b{font-size:1.05rem}.intro-card small{display:block;color:#4d7c0f;margin-top:3px}
+.intro-bar{height:5px;border-radius:99px;margin-top:12px}
+@keyframes introIn{0%{opacity:0;transform:translateY(70px) rotate(var(--r,0deg)) scale(.9)}
+18%{opacity:1;transform:translateY(0) rotate(var(--r,0deg)) scale(1)}
+82%{opacity:1;transform:translateY(-8px) rotate(var(--r,0deg)) scale(1)}
+100%{opacity:0;transform:translateY(-90px) rotate(var(--r,0deg)) scale(.94)}}
+.ic1{left:6%;top:9%;width:min(330px,72vw);--r:-2deg;animation:introIn 3.4s ease .2s both}
+.ic2{right:6%;top:30%;width:min(300px,66vw);--r:2deg;animation:introIn 3.4s ease .75s both}
+.ic3{left:7%;top:52%;width:min(330px,72vw);--r:-1.5deg;animation:introIn 3.4s ease 1.3s both}
+.ic4{left:6%;top:10%;width:min(250px,58vw);--r:-2deg;animation:introIn 3.2s ease 3.9s both}
+.ic5{right:6%;top:10%;width:min(260px,60vw);--r:2deg;animation:introIn 3.2s ease 4.35s both}
+.ic6{left:50%;top:34%;width:min(430px,86vw);margin-left:calc(min(430px,86vw)/-2);--r:0deg;padding:10px;animation:introIn 3.2s ease 4.8s both;text-align:center}
+.ic6 img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;background:linear-gradient(135deg,#0a7a2e,#a3e635)}
+.ic7{left:7%;bottom:15%;width:min(300px,66vw);--r:-1.5deg;animation:introIn 3.2s ease 5.25s both}
+#introFinal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;opacity:0;animation:introFinal 1.1s cubic-bezier(.22,1,.36,1) 7.6s both}
+@keyframes introFinal{from{opacity:0;transform:scale(.86) translateY(30px)}to{opacity:1;transform:none}}
+#introLogo{width:150px;height:150px;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:4rem;font-weight:900;color:#0a7a2e;overflow:hidden;box-shadow:0 28px 70px rgba(5,46,22,.25)}
+#introLogo img{width:100%;height:100%;object-fit:cover}
+#introName{font-size:clamp(1.7rem,6.5vw,3rem);font-weight:900;letter-spacing:.02em;color:#052e16}
+#introSkip{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:2;border:0;cursor:pointer;
+padding:14px 34px;border-radius:999px;background:#052e16;color:#fff;font-weight:800;font-size:1rem;box-shadow:0 16px 40px rgba(5,46,22,.35)}
+</style>
+<div id="introGate">
+<div class="intro-card ic1"><b>📅 Agenda</b><small>Agenda harian &amp; servis kendaraan</small><div class="intro-bar" style="background:#38bdf8"></div></div>
+<div class="intro-card ic2"><b>📦 StokFariz</b><small>Catatan pemakaian barang</small><div class="intro-bar" style="background:#ef4444"></div></div>
+<div class="intro-card ic3"><b>🎸 Guitariz</b><small>Chord gitar dasar &amp; lirik</small><div class="intro-bar" style="background:#f59e0b"></div></div>
+<div class="intro-card ic4"><b>👶 Baby</b><small>Countdown lahiran Dedek</small><div class="intro-bar" style="background:#ec4899"></div></div>
+<div class="intro-card ic5"><b>🖼️ Galeri</b><small>Foto-foto pilihan</small><div class="intro-bar" style="background:#a855f7"></div></div>
+<div class="intro-card ic6"><img id="introPhoto" alt="farizgenz"><small style="margin-top:8px">farizgenz, Jakarta</small></div>
+<div class="intro-card ic7"><b>📄 KKI</b><small>Kontrak Kerja Individu</small><div class="intro-bar" style="background:#22c55e"></div></div>
+<div id="introFinal"><div id="introLogo">F</div><div id="introName">WEBSITE FARIZ FADHLILLAH</div><div style="color:#166534;font-weight:700">Websitenya orang ganteng dan baik hati</div></div>
+<button id="introSkip" type="button">Ketuk untuk lewati</button>
 </div>
 <script>
-(function(){var g=document.getElementById("splashGate");
-if(sessionStorage.getItem("fgzSplash")){g.remove();return;}
-document.body.style.overflow="hidden";
-document.getElementById("splashEnter").addEventListener("click",function(){
-sessionStorage.setItem("fgzSplash","1");g.style.opacity="0";g.style.transform="translateY(-40px)";
-document.body.style.overflow="";setTimeout(function(){g.remove();},720);});})();
-</script>
-<script>
-(function(){var g=document.getElementById("splashGate");if(!g)return;
-var icons=["🍃","🌿","✨","🍃","🌱"];
-for(var i=0;i<16;i++){var d=document.createElement("div");d.className="splash-leaf";
-d.textContent=icons[i%icons.length];d.style.left=(Math.random()*100)+"vw";
-d.style.fontSize=(14+Math.random()*22)+"px";
-d.style.animationDuration=(6+Math.random()*7)+"s";
-d.style.animationDelay=(-Math.random()*10)+"s";g.appendChild(d);}})();
+(function(){var g=document.getElementById("introGate");if(!g)return;
+if(sessionStorage.getItem("fgzIntro")){g.remove();return;}
+document.body.style.overflow="hidden";var done=false;
+function masuk(){if(done)return;done=true;sessionStorage.setItem("fgzIntro","1");
+g.style.opacity="0";g.style.transform="translateY(-30px)";document.body.style.overflow="";
+setTimeout(function(){g.remove();},680);}
+g.addEventListener("click",masuk);setTimeout(masuk,9800);})();
 </script>
 <div class="bg-anim"></div>
 <header><div class="header-inner">
@@ -333,7 +337,7 @@ lb.addEventListener("click",()=>lb.style.display="none");
 function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 firebase.database().ref("farizgenzSite").on("value",snap=>{
   const s=snap.val()||{};
-  if(s.logo){var sl=document.getElementById("splashLogo");if(sl)sl.innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz" style="width:100%;height:100%;object-fit:cover">';document.getElementById("siteLogo").innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz">';}
+  if(s.jumboImg){var ip=document.getElementById("introPhoto");if(ip)ip.src=s.jumboImg;} if(s.logo){var sl=document.getElementById("introLogo");if(sl)sl.innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz" style="width:100%;height:100%;object-fit:cover">';document.getElementById("siteLogo").innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz">';}
   if(s.favicon)document.getElementById("favicon").href=s.favicon;
   const slides=Object.values(s.jumboSlides||{}).map(v=>v.img).filter(Boolean);
   const imgs=slides.length?slides:(s.jumboImg?[s.jumboImg]:[]);
