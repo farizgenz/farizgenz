@@ -322,8 +322,7 @@ firebase.database().ref("farizgenzSite").on("value",snap=>{
   }
   if(s.kkiTitle)document.getElementById("kkiTitle").textContent=s.kkiTitle;
   if(s.kkiBody)document.getElementById("kkiBody").textContent=s.kkiBody;
-  const kf=s.kkiFiles?Object.values(s.kkiFiles):[];
-  document.getElementById("kkiFiles").innerHTML=kf.length?kf.map(f=>'<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border)"><div style="font-size:1.6rem">'+(f.name.toLowerCase().endsWith(".pdf")?"📕":/\.(doc|docx)$/i.test(f.name)?"📘":/\.(xls|xlsx)$/i.test(f.name)?"📗":"📄")+'</div><div style="flex:1;min-width:0"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(f.name)+'</div><div style="color:var(--muted);font-size:.85rem">'+(f.size?Math.round(f.size/1024)+" KB":"")+'</div></div><a class="btn" style="text-decoration:none" href="'+f.data+'" download="'+esc(f.name)+'">Unduh</a></div>').join(""):'<p class="empty">Belum ada berkas KKI yang diupload.</p>';
+  document.getElementById("kkiFiles").innerHTML='<p class="empty">🔒 Berkas KKI terkunci dan hanya bisa dibuka setelah login admin.</p>';
   const grid=document.getElementById("galleryGrid");
   const items=s.gallery?Object.values(s.gallery):[];
   grid.innerHTML=items.length?items.map(g=>'<figure><img src="'+g.img+'" alt="'+esc(g.cap||"")+'"><figcaption>'+esc(g.cap||"")+'</figcaption></figure>').join(""):'<p class="empty">Belum ada foto di galeri.</p>';
