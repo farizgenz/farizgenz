@@ -203,7 +203,7 @@ const firebaseConfig = {
   appId: "1:1026996602407:web:785f5477ea5601e364f002"
 };
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), db=firebase.database(), ref=db.ref("farizgenzSite");
+const auth=firebase.auth(), db=firebase.database(), ref=db.ref("farizgenzSite"), kkiRef=db.ref("farizgenzPrivate/kkiFiles");
 const $=id=>document.getElementById(id);
 function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function msg(id,text,ok){const e=$(id);e.textContent=text;e.className="msg"+(ok?" ok":"");}
@@ -234,7 +234,11 @@ $("resetBtn").addEventListener("click",async()=>{
 });
 $("logoutBtn").addEventListener("click",e=>{e.preventDefault();auth.signOut();});
 let settings={};
-function load(){ref.on("value",snap=>{settings=snap.val()||{};
+function loadKki(){kkiRef.on("value",snap=>{const kf=snap.val()||{};
+  $("kkiList").innerHTML=Object.entries(kf).map(([k,v])=>'<div class="row"><div style="font-size:1.4rem">📄</div><div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(v.name)+'</div><a class="btn ghost" style="text-decoration:none" href="'+v.data+'" download="'+esc(v.name)+'">Unduh</a><button class="btn ghost" data-kdel="'+k+'">Hapus</button></div>').join("")||'<p class="empty">Belum ada berkas KKI.</p>';
+  $("kkiList").querySelectorAll("[data-kdel]").forEach(b=>b.addEventListener("click",async()=>{await kkiRef.child(b.dataset.kdel).remove();}));
+},()=>{$("kkiList").innerHTML='<p class="empty">🔒 Berkas KKI belum bisa dibuka. Paste rules Firebase baru lalu Publish.</p>';});}
+function load(){loadKki();ref.on("value",snap=>{settings=snap.val()||{};
   if(settings.logo){$("logoPrev").src=settings.logo;$("logoPrev").style.display="";$("admLogo").innerHTML='<img src="'+settings.logo+'" alt="Logo">';}
   if(settings.favicon){$("faviconPrev").src=settings.favicon;$("faviconPrev").style.display="";document.getElementById("favicon").href=settings.favicon;}
   if(settings.jumboImg){$("jumboPrev").src=settings.jumboImg;$("jumboPrev").style.display="";}
@@ -246,9 +250,7 @@ function load(){ref.on("value",snap=>{settings=snap.val()||{};
   const sl=settings.jumboSlides||{};
   $("slideList").innerHTML=Object.entries(sl).map(([k,v])=>'<div class="row"><img class="thumb" src="'+v.img+'"><div style="flex:1">Slide jumbotron</div><button class="btn ghost" data-sdel="'+k+'">Hapus</button></div>').join("")||'<p class="empty">Belum ada slide, jumbotron memakai gambar tunggal.</p>';
   $("slideList").querySelectorAll("[data-sdel]").forEach(b=>b.addEventListener("click",async()=>{await ref.child("jumboSlides/"+b.dataset.sdel).remove();}));
-  const kf=settings.kkiFiles||{};
-  $("kkiList").innerHTML=Object.entries(kf).map(([k,v])=>'<div class="row"><div style="font-size:1.4rem">📄</div><div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(v.name)+'</div><button class="btn ghost" data-kdel="'+k+'">Hapus</button></div>').join("")||'<p class="empty">Belum ada berkas KKI.</p>';
-  $("kkiList").querySelectorAll("[data-kdel]").forEach(b=>b.addEventListener("click",async()=>{await ref.child("kkiFiles/"+b.dataset.kdel).remove();}));
+
 });}
 async function save(patch,msgId){try{await ref.update(patch);msg(msgId,"Tersimpan ✔ langsung tampil di website.",true);}catch(e){msg(msgId,"Gagal simpan: "+e.message+" (cek email admin & rules Firebase)");}}
 $("logoSave").addEventListener("click",async()=>{const f=$("logoFile").files[0];if(!f)return msg("logoMsg","Pilih file logo dulu.");save({logo:await compress(f,1024,true)},"logoMsg");});
@@ -263,9 +265,9 @@ $("kkiUpload").addEventListener("click",async()=>{
   try{
     for(const f of files){
       const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});
-      await ref.child("kkiFiles").push({name:f.name,type:f.type,size:f.size,data:data,uploadedAt:Date.now()});
+      await kkiRef.push({name:f.name,type:f.type,size:f.size,data:data,uploadedAt:Date.now()});
     }
-    msg("kkiFileMsg",files.length+" berkas terupload ✔ langsung tampil di menu KKI.",true);
+    msg("kkiFileMsg",files.length+" berkas terupload ✔ tersimpan terkunci, hanya bisa dibuka dari admin ini.",true);
   }catch(e){msg("kkiFileMsg","Gagal upload: "+e.message);}
 });
 </script>
