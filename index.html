@@ -135,7 +135,22 @@ html[data-theme="light"] .site-tagline{background:linear-gradient(100deg,#1a1a1a
 html[data-theme="light"] .site-subtagline{background:linear-gradient(100deg,#1a1a1a,#8a6508 45%,#b8860b 60%,#1a1a1a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 </style>
 </head>
-<body><div class="bg-anim"></div>
+<body><div id="splashGate" style="position:fixed;inset:0;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:linear-gradient(135deg,#052e16,#0a7a2e,#17b845,#a3e635,#fef9c3);background-size:260% 260%;animation:gradShift 10s ease-in-out infinite;transition:opacity .7s ease,transform .7s ease">
+<div id="splashLogo" style="width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:3.4rem;font-weight:900;color:#0a7a2e;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)">F</div>
+<div style="font-size:clamp(2rem,7vw,3.4rem);font-weight:900;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.35)">farizgenz</div>
+<div style="color:#fff;font-weight:700;opacity:.95">Website Fariz Fadhlillah</div>
+<div style="color:#fff;opacity:.85">Websitenya orang ganteng dan baik hati</div>
+<button id="splashEnter" type="button" style="margin-top:10px;border:0;cursor:pointer;padding:15px 44px;border-radius:999px;font-size:1.05rem;font-weight:900;color:#052e16;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.3)">Masuk Website →</button>
+</div>
+<script>
+(function(){var g=document.getElementById("splashGate");
+if(sessionStorage.getItem("fgzSplash")){g.remove();return;}
+document.body.style.overflow="hidden";
+document.getElementById("splashEnter").addEventListener("click",function(){
+sessionStorage.setItem("fgzSplash","1");g.style.opacity="0";g.style.transform="translateY(-40px)";
+document.body.style.overflow="";setTimeout(function(){g.remove();},720);});})();
+</script>
+<div class="bg-anim"></div>
 <header><div class="header-inner">
   <a class="brand" href="#beranda">
     <div class="logo" id="siteLogo">F</div>
@@ -287,7 +302,7 @@ lb.addEventListener("click",()=>lb.style.display="none");
 function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 firebase.database().ref("farizgenzSite").on("value",snap=>{
   const s=snap.val()||{};
-  if(s.logo){document.getElementById("siteLogo").innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz">';}
+  if(s.logo){var sl=document.getElementById("splashLogo");if(sl)sl.innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz" style="width:100%;height:100%;object-fit:cover">';document.getElementById("siteLogo").innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz">';}
   if(s.favicon)document.getElementById("favicon").href=s.favicon;
   const slides=Object.values(s.jumboSlides||{}).map(v=>v.img).filter(Boolean);
   const imgs=slides.length?slides:(s.jumboImg?[s.jumboImg]:[]);
