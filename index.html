@@ -204,7 +204,7 @@ padding:14px 34px;border-radius:999px;background:#052e16;color:#fff;font-weight:
 <div class="intro-card ic3"><b>🎸 Guitariz</b><small>Chord gitar dasar &amp; lirik</small><div class="intro-bar" style="background:#f59e0b"></div></div>
 <div class="intro-card ic4"><b>👶 Baby</b><small>Countdown lahiran Dedek</small><div class="intro-bar" style="background:#ec4899"></div></div>
 <div class="intro-card ic5"><b>🖼️ Galeri</b><small>Foto-foto pilihan</small><div class="intro-bar" style="background:#a855f7"></div></div>
-<div class="intro-card ic6"><img id="introPhoto" alt="farizgenz"><small style="margin-top:8px">farizgenz, Jakarta</small></div>
+<div class="intro-card ic6"><img id="introPhoto" alt="" style="visibility:hidden"><small style="margin-top:8px">farizgenz, Jakarta</small></div>
 <div class="intro-card ic7"><b>📄 KKI</b><small>Kontrak Kerja Individu</small><div class="intro-bar" style="background:#22c55e"></div></div>
 <div id="introFinal"><div id="introLogo">F</div><div id="introName">WEBSITE FARIZ FADHLILLAH</div><div style="color:#166534;font-weight:700">Websitenya orang ganteng dan baik hati</div></div>
 <button id="introSkip" type="button">Ketuk untuk lewati</button>
@@ -378,7 +378,7 @@ lb.addEventListener("click",()=>lb.style.display="none");
 function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 firebase.database().ref("farizgenzSite").on("value",snap=>{
   const s=snap.val()||{};
-  if(s.jumboImg){var ip=document.getElementById("introPhoto");if(ip)ip.src=s.jumboImg;} if(s.logo){var sl=document.getElementById("introLogo");if(sl)sl.innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz" style="width:100%;height:100%;object-fit:cover">';document.getElementById("siteLogo").innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz">';}
+  if(s.jumboImg){var ip=document.getElementById("introPhoto");if(ip){ip.src=s.jumboImg;ip.style.visibility="visible";}} if(s.logo){var sl=document.getElementById("introLogo");if(sl)sl.innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz" style="width:100%;height:100%;object-fit:cover">';document.getElementById("siteLogo").innerHTML='<img src="'+s.logo+'" alt="Logo farizgenz">';}
   if(s.favicon)document.getElementById("favicon").href=s.favicon;
   const slides=Object.values(s.jumboSlides||{}).map(v=>v.img).filter(Boolean);
   const imgs=slides.length?slides:(s.jumboImg?[s.jumboImg]:[]);
