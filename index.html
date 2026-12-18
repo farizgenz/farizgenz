@@ -217,7 +217,7 @@ document.body.style.overflow="hidden";var done=false;
 function masuk(){if(done)return;done=true;sessionStorage.setItem("fgzIntro","1");
 g.style.opacity="0";g.style.transform="translateY(-30px)";document.body.style.overflow="";
 setTimeout(function(){g.remove();},680);}
-g.addEventListener("click",masuk);setTimeout(masuk,9800);})();
+g.addEventListener("click",masuk);document.addEventListener("keydown",function(e){if(e.key==="Enter")masuk();});setTimeout(masuk,9800);})();
 </script>
 <script>
 (function(){var g=document.getElementById("introGate");if(!g)return;
