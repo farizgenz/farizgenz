@@ -47,6 +47,7 @@ dialog::backdrop{background:rgba(5,46,22,.45)}
 <option>🎂 Ulang Tahun</option><option>🪪 SIM / KTP / Paspor</option><option>🏍️ STNK / Pajak Kendaraan</option>
 <option>🌐 Domain / Hosting</option><option>💉 Imunisasi / Kesehatan</option><option>💳 Tagihan / Cicilan</option><option>📌 Lainnya</option></select>
 <div class="row"><div><label>Tanggal</label><input id="fTanggal" type="date"></div>
+<div><label>Jam</label><input id="fJam" type="time" value="08:00"></div>
 <div><label>Berulang</label><select id="fUlang"><option value="sekali">Sekali saja</option><option value="tahunan">Setiap tahun</option><option value="bulanan">Setiap bulan</option></select></div></div>
 <label>Ingatkan berapa hari sebelumnya</label><select id="fHmin">
 <option value="0">Hari H</option><option value="1">1 hari sebelum</option><option value="3">3 hari sebelum</option>
@@ -63,7 +64,7 @@ let editId=null;
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function simpan(){localStorage.setItem(KEY,JSON.stringify(items));}
 function nextDate(it){
-  let d=new Date(it.tanggal+"T12:00:00");const now=new Date();now.setHours(0,0,0,0);
+  let d=new Date(it.tanggal+"T"+(it.jam||"08:00")+":00");const now=new Date();
   if(it.ulang==="tahunan"){while(d<now)d.setFullYear(d.getFullYear()+1);}
   else if(it.ulang==="bulanan"){while(d<now)d.setMonth(d.getMonth()+1);}
   return d;
@@ -86,7 +87,7 @@ function paint(){
     else badge='<span class="badge b-aman">✅ '+hari+' hari lagi</span>';
     return '<div class="card item"><div class="icon">'+ikon+'</div><div style="flex:1;min-width:0">'
       +'<h3>'+esc(it.nama)+'</h3><div class="note">'+esc(it.kat)+' · '+fmt(d)
-      +(it.ulang!=="sekali"?' · berulang '+it.ulang:'')+' · ingatkan H-'+it.hmin+'</div>'
+      +' pukul '+(it.jam||'08:00')+' WIB'+(it.ulang!=="sekali"?' · berulang '+it.ulang:'')+' · ingatkan H-'+it.hmin+'</div>'
       +(it.catatan?'<div class="note">'+esc(it.catatan)+'</div>':'')+badge+'</div>'
       +'<button class="iconBtn" data-edit="'+it.id+'" type="button" title="Edit">✏️</button>'
       +'<button class="iconBtn" data-del="'+it.id+'" type="button" title="Hapus">🗑️</button></div>';
@@ -103,6 +104,7 @@ function openDlg(id){
   $("fNama").value=it?it.nama:"";
   $("fKat").value=it?it.kat:"🎂 Ulang Tahun";
   $("fTanggal").value=it?it.tanggal:new Date().toLocaleDateString("en-CA");
+  $("fJam").value=it&&it.jam?it.jam:"08:00";
   $("fUlang").value=it?it.ulang:"sekali";
   $("fHmin").value=it?String(it.hmin):"7";
   $("fCatatan").value=it?it.catatan||"":"";
@@ -115,7 +117,7 @@ $("btnSimpan").onclick=()=>{
   const nama=$("fNama").value.trim(),tanggal=$("fTanggal").value;
   if(!nama){$("msg").textContent="Nama pengingat wajib diisi.";return;}
   if(!tanggal){$("msg").textContent="Tanggal wajib diisi.";return;}
-  const data={nama,kat:$("fKat").value,tanggal,ulang:$("fUlang").value,hmin:+$("fHmin").value,catatan:$("fCatatan").value.trim()};
+  const data={nama,kat:$("fKat").value,tanggal,jam:$("fJam").value||"08:00",ulang:$("fUlang").value,hmin:+$("fHmin").value,catatan:$("fCatatan").value.trim()};
   if(editId){Object.assign(items.find(x=>x.id===editId),data);}
   else items.push({id:Date.now().toString(36),...data});
   simpan();paint();$("dlg").close();
