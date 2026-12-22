@@ -148,6 +148,12 @@ backdrop-filter:blur(12px);transition:transform .18s,box-shadow .18s}
       <a class="admin-card" href="https://farizgenz.github.io/stok/"><span class="ic">📦</span><b>StokFariz</b><small>login di webnya</small></a>
       <a class="admin-card" href="https://skb25.my.id"><span class="ic">🏫</span><b>SKB 25</b><small>skb25.my.id</small></a>
     </div></section>
+    
+    <section><h2 class="sec">🔔 Notifikasi Push</h2><div class="card">
+      <label>Kunci VAPID (dari Firebase Console → Project settings → Cloud Messaging → Web Push certificates)</label>
+      <input id="vapidKey" placeholder="Tempel kunci VAPID di sini">
+      <button class="btn" id="vapidSave" type="button">Simpan Kunci VAPID</button><div class="msg" id="vapidMsg"></div>
+    </div></section>
     <section><h2 class="sec">🖼️ Logo Header</h2><div class="card">
       <img class="preview" id="logoPrev" style="width:96px;height:96px;object-fit:cover;display:none">
       <label>Upload logo baru</label><input type="file" id="logoFile" accept="image/*">
@@ -345,6 +351,18 @@ function scan(){document.querySelectorAll("input,textarea").forEach(pasang);}
 scan();
 new MutationObserver(function(){scan();}).observe(document.documentElement,{childList:true,subtree:true});
 setInterval(scan,1500);
+})();
+</script>
+
+<script>
+(function(){
+function db(){return firebase.database();}
+db().ref("farizgenzSite/vapidKey").once("value").then(function(s){if(s.val())document.getElementById("vapidKey").value=s.val();}).catch(function(){});
+document.getElementById("vapidSave").onclick=async function(){
+var v=document.getElementById("vapidKey").value.trim();
+try{await db().ref("farizgenzSite/vapidKey").set(v);document.getElementById("vapidMsg").textContent="Kunci VAPID tersimpan ✔";}
+catch(e){document.getElementById("vapidMsg").textContent="Gagal: "+e.message;}
+};
 })();
 </script>
 </body></html>

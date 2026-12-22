@@ -4,6 +4,8 @@
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="farizgenz">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a7a2e">
 <style>
 :root{--text:#f4ffe9;--muted:#b7e4a8;--card:rgba(4,32,14,.55);--border:rgba(150,230,120,.32)}
 html[data-theme="light"]{--text:#0b2e16;--muted:#3f6212;--card:rgba(255,255,255,.62);--border:rgba(10,122,46,.3)}
@@ -319,6 +321,7 @@ d.style.animationDelay=(-Math.random()*9)+"s";g.appendChild(d);}})();
 <div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyCf0R9CFk5Xh7e37PLV_urUFKAmqI3WGmc",
@@ -365,7 +368,7 @@ btnNotif.addEventListener("click",async()=>{
   if(!("Notification"in window))return showToast("Browser ini tidak mendukung notifikasi.");
   if(localStorage.getItem("fgzNotif")==="1"){localStorage.setItem("fgzNotif","0");paintNotif();return showToast("Notifikasi dimatikan");}
   const perm=await Notification.requestPermission();
-  if(perm==="granted"){localStorage.setItem("fgzNotif","1");paintNotif();showToast("Notifikasi dinyalakan");new Notification("farizgenz",{body:"Notifikasi aktif ✔"});}
+  if(perm==="granted"){localStorage.setItem("fgzNotif","1");paintNotif();showToast("Notifikasi dinyalakan");daftarPush();}
   else showToast("Izin notifikasi ditolak browser.");
 });
 // Suara klik on/off
@@ -674,5 +677,23 @@ else{err.textContent="Password salah ❌";inp.select();}}
 document.getElementById("rizzPassMasuk").onclick=masuk;
 inp.addEventListener("keydown",e=>{if(e.key==="Enter")masuk();});
 })();
+</script>
+
+<script>
+async function daftarPush(){
+try{
+if(!("serviceWorker" in navigator)||!firebase.messaging)return;
+const reg=await navigator.serviceWorker.register("firebase-messaging-sw.js");
+const snap=await firebase.database().ref("farizgenzSite/vapidKey").once("value");
+const vapid=snap.val();
+if(!vapid){showToast("Notifikasi aktif. Kunci push belum dipasang admin.");return;}
+const token=await firebase.messaging().getToken({vapidKey:vapid,serviceWorkerRegistration:reg});
+if(token){localStorage.setItem("fgzPushToken",token);
+const key=token.replace(/[^A-Za-z0-9]/g,"").slice(-40);
+await firebase.database().ref("pushTokens/"+key).set({token:token,ua:navigator.userAgent.slice(0,120),at:Date.now()});
+showToast("Notifikasi push aktif ✔");}
+}catch(e){console.log("push",e);showToast("Push belum bisa: "+e.message);}
+}
+if(localStorage.getItem("fgzNotif")==="1"&&("Notification" in window)&&Notification.permission==="granted")daftarPush();
 </script>
 </body></html>
