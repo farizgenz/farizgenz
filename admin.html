@@ -365,4 +365,39 @@ catch(e){document.getElementById("vapidMsg").textContent="Gagal: "+e.message;}
 };
 })();
 </script>
+<script id="profilLogoutJs">
+(function(){
+function emailLogin(){
+  try{var u=(window.firebase&&firebase.auth&&firebase.auth().currentUser);if(u)return u.email||u.displayName||"Admin";}catch(e){}
+  return null;
+}
+function pasang(){
+  var btn=document.getElementById("logoutBtn")||document.getElementById("btnAuth");
+  if(!btn||btn.dataset.profil)return;
+  var email=emailLogin();if(!email)return;
+  btn.dataset.profil="1";
+  var wrap=document.createElement("span");
+  wrap.style.cssText="position:relative;display:inline-flex";
+  btn.parentNode.insertBefore(wrap,btn);wrap.appendChild(btn);
+  var awal=btn.innerHTML;
+  btn.innerHTML="👤 "+email+" ▾";
+  btn.title="Profil: "+email;
+  btn.style.display="";
+  var menu=document.createElement("div");
+  menu.style.cssText="display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:999;background:#fff;color:#111;border:1px solid rgba(0,0,0,.15);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.25);padding:10px;min-width:200px;text-align:left";
+  menu.innerHTML='<div style="font-size:.82rem;opacity:.7">Login sebagai</div><div style="font-weight:800;word-break:break-all;margin:2px 0 10px">'+email+'</div>';
+  var keluar=document.createElement("button");
+  keluar.type="button";keluar.textContent="🚪 Keluar";
+  keluar.style.cssText="width:100%;padding:10px;border:0;border-radius:10px;background:#ef4444;color:#fff;font-weight:800;cursor:pointer";
+  keluar.onclick=function(){try{firebase.auth().signOut().then(function(){location.reload();});}catch(e){}};
+  menu.appendChild(keluar);wrap.appendChild(menu);
+  btn.addEventListener("click",function(e){
+    e.preventDefault();e.stopImmediatePropagation();
+    menu.style.display=menu.style.display==="none"?"block":"none";
+  },true);
+  document.addEventListener("click",function(e){if(!wrap.contains(e.target))menu.style.display="none";});
+}
+setInterval(pasang,700);
+})();
+</script>
 </body></html>
