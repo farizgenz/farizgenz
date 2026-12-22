@@ -721,7 +721,7 @@ dikenal[k]=ids;}catch(e){}
 }
 awal=false;
 }
-cek();setInterval(cek,5000);
+cek();setInterval(cek,2000);
 try{if(firebase.messaging)firebase.messaging().onMessage(p=>{const n=p.notification||{};tampil(n.title||"farizgenz",n.body||"", (p.data&&p.data.url)||location.href);});}catch(e){}
 })();
 </script>
