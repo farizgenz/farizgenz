@@ -696,4 +696,33 @@ showToast("Notifikasi push aktif ✔");}
 }
 if(localStorage.getItem("fgzNotif")==="1"&&("Notification" in window)&&Notification.permission==="granted")daftarPush();
 </script>
+
+<script>
+(function pantauRealtime(){
+function bunyi(){try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.start();o.stop(c.currentTime+.6);}catch(e){}}
+function tampil(judul,isi,url){
+showToast(judul+" — "+isi);bunyi();if(navigator.vibrate)navigator.vibrate([120,60,120]);
+if(("Notification" in window)&&Notification.permission==="granted"&&navigator.serviceWorker&&navigator.serviceWorker.controller){
+navigator.serviceWorker.ready.then(r=>r.showNotification(judul,{body:isi,icon:"logo-hijau.png",data:{url:url}})).catch(()=>{});
+}}
+const SUMBER=[
+["stok","https://agenda-fariz-default-rtdb.asia-southeast1.firebasedatabase.app/stokSite/items.json?shallow=true","📦 Upload baru di StokFariz","Ada barang baru di StokFariz","https://farizgenz.github.io/stok/"],
+["galeri","https://agenda-fariz-default-rtdb.asia-southeast1.firebasedatabase.app/farizgenzSite/gallery.json?shallow=true","🖼️ Upload baru di Galeri","Ada foto baru di galeri farizgenz","https://farizgenz.github.io/farizgenz/#galeri"],
+["film","https://rizzadult-aa028-default-rtdb.asia-southeast1.firebasedatabase.app/rizzadultSite/films.json?shallow=true","🎬 Film baru di RizzAdult","Ada film baru diupload","https://farizgenz.github.io/rizzadult/"],
+["artis","https://rizzadult-aa028-default-rtdb.asia-southeast1.firebasedatabase.app/rizzadultSite/artists.json?shallow=true","⭐ Artis baru di RizzAdult","Ada artis baru diupload","https://farizgenz.github.io/rizzadult/#artis"],
+["jurnal","https://baby-cc768-default-rtdb.asia-southeast1.firebasedatabase.app/babySite/journal.json?shallow=true","👶 Jurnal Baby baru","Ada jurnal Dedek baru","https://farizgenz.github.io/baby/"]
+];
+let awal=true;const dikenal={};
+async function cek(){
+for(const [k,url,judul,isi,link] of SUMBER){
+try{const d=await (await fetch(url)).json()||{};const ids=new Set(Object.keys(d));
+if(!awal&&dikenal[k]){const baru=[...ids].filter(x=>!dikenal[k].has(x));if(baru.length)tampil(judul,isi,link);}
+dikenal[k]=ids;}catch(e){}
+}
+awal=false;
+}
+cek();setInterval(cek,20000);
+try{if(firebase.messaging)firebase.messaging().onMessage(p=>{const n=p.notification||{};tampil(n.title||"farizgenz",n.body||"", (p.data&&p.data.url)||location.href);});}catch(e){}
+})();
+</script>
 </body></html>
