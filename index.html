@@ -280,6 +280,21 @@ d.style.animationDelay=(-Math.random()*9)+"s";g.appendChild(d);}})();
     </div>
   </div>
   <div class="hero-dots" id="jumboDots"></div>
+  <section id="jadwalReligizz">
+    <h2 class="sec">🕌 Jadwal Adzan &amp; Sholat</h2>
+    <div class="card" style="text-align:center">
+      <div id="fgzHijri" style="opacity:.85"></div>
+      <div id="fgzLokasi" style="opacity:.85;margin:2px 0 8px">📍 Jakarta (default)</div>
+      <div id="fgzNext" style="font-weight:800;font-size:1.1rem">Memuat jadwal…</div>
+      <div id="fgzCountdown" style="font-size:2rem;font-weight:800;color:#16a34a;line-height:1.2">--:--:--</div>
+      <div id="fgzJadwalGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:14px 0"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button id="fgzBtnLokasi" type="button" style="padding:11px 22px;border-radius:999px;border:1px solid #16a34a;background:transparent;color:#16a34a;font-weight:800;cursor:pointer">📍 Lokasi Saya</button>
+        <a href="https://farizgenz.github.io/religizz/" style="display:inline-block;padding:11px 26px;border-radius:999px;background:linear-gradient(90deg,#16a34a,#0a7a2e);color:#fff;font-weight:800;text-decoration:none">🕌 Buka Religizz</a>
+      </div>
+      <p style="opacity:.7;font-size:.85rem;margin:12px 0 0">Metode Kemenag RI (Aladhan), update otomatis mengikuti lokasi.</p>
+    </div>
+  </section>
   <section id="baby">
     <h2 class="sec">👶 Countdown Lahiran</h2>
     <div class="card" style="text-align:center;background:linear-gradient(130deg,rgba(255,214,236,.85),rgba(219,234,254,.85),rgba(254,249,195,.85));color:#7a2b57">
@@ -775,6 +790,35 @@ function bannerNotif(){
   b.querySelector("button").onclick=function(){var btn=document.getElementById("btnNotif");if(btn)btn.click();setTimeout(function(){if(localStorage.getItem("fgzNotif")==="1")b.remove();},1500);};
 }
 setInterval(bannerNotif,1000);bannerNotif();
+})();
+</script>
+<script id="jadwalReligizzJs">
+(function(){
+var lat=-6.2088,lon=106.8456,namaLokasi="Jakarta (default)",jadwal={};
+var NAMA={Fajr:"Subuh",Sunrise:"Syuruq",Dhuhr:"Dzuhur",Asr:"Ashar",Maghrib:"Maghrib",Isha:"Isya",Imsak:"Imsak"};
+var URUT=["Imsak","Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
+var WAJIB=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+function $(id){return document.getElementById(id);}
+function waktu(jam){var p=jam.split(":");var d=new Date();d.setHours(+p[0],+p[1],0,0);return d;}
+function berikutnya(){var now=new Date();for(var i=0;i<WAJIB.length;i++){var t=waktu(jadwal[WAJIB[i]]);if(t>now)return{nama:NAMA[WAJIB[i]],waktu:t};}var b=waktu(jadwal.Fajr);b.setDate(b.getDate()+1);return{nama:"Subuh (besok)",waktu:b};}
+function paint(){if(!jadwal.Fajr)return;var nx=berikutnya();
+ $("fgzJadwalGrid").innerHTML=URUT.map(function(k){var aktif=NAMA[k]===nx.nama;
+  return '<div style="padding:10px 4px;border-radius:14px;'+(aktif?'background:linear-gradient(135deg,#16a34a,#0a7a2e);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.35)':'background:rgba(22,163,74,.08)')+'"><div style="font-size:.85rem;opacity:.9">'+NAMA[k]+'</div><b style="font-size:1.05rem">'+jadwal[k]+'</b></div>';}).join("");}
+function muat(){var d=new Date();var tgl=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
+ fetch("https://api.aladhan.com/v1/timings/"+tgl+"?latitude="+lat+"&longitude="+lon+"&method=20").then(function(r){return r.json();}).then(function(j){
+  jadwal=j.data.timings;var h=j.data.date.hijri;
+  $("fgzHijri").textContent=h.day+" "+h.month.en+" "+h.year+" H · "+j.data.date.readable;
+  $("fgzLokasi").textContent="📍 "+namaLokasi;paint();
+ }).catch(function(){$("fgzNext").textContent="Gagal memuat jadwal, cek koneksi lalu refresh.";});}
+setInterval(function(){if(!jadwal.Fajr)return;var nx=berikutnya();var s=Math.max(0,Math.floor((nx.waktu-new Date())/1000));
+ $("fgzNext").textContent="Menuju "+nx.nama+" pukul "+String(nx.waktu.getHours()).padStart(2,"0")+":"+String(nx.waktu.getMinutes()).padStart(2,"0");
+ $("fgzCountdown").textContent=String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+ if(s===0)paint();},1000);
+$("fgzBtnLokasi").onclick=function(){if(!navigator.geolocation)return alert("Browser tidak mendukung lokasi.");
+ navigator.geolocation.getCurrentPosition(function(p){lat=p.coords.latitude;lon=p.coords.longitude;namaLokasi="Lokasi saya ("+lat.toFixed(3)+", "+lon.toFixed(3)+")";muat();},
+ function(){alert("Izin lokasi ditolak, jadwal memakai Jakarta.");});};
+muat();
+if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){lat=p.coords.latitude;lon=p.coords.longitude;namaLokasi="Lokasi saya ("+lat.toFixed(3)+", "+lon.toFixed(3)+")";muat();},function(){});
 })();
 </script>
 </body></html>
