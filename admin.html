@@ -383,19 +383,23 @@ function pasang(){
   btn.innerHTML="👤 "+email+" ▾";
   btn.title="Profil: "+email;
   btn.style.cssText+=";display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;min-width:0;padding:9px 14px;border-radius:999px;font:inherit;font-weight:700;font-size:.9rem;white-space:nowrap;line-height:1";
-  var menu=document.createElement("div");
-  menu.style.cssText="display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:999;background:#fff;color:#111;border:1px solid rgba(0,0,0,.15);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.25);padding:10px;min-width:200px;text-align:left";
-  menu.innerHTML='<div style="font-size:.82rem;opacity:.7">Login sebagai</div><div style="font-weight:800;word-break:break-all;margin:2px 0 10px">'+email+'</div>';
-  var keluar=document.createElement("button");
-  keluar.type="button";keluar.textContent="🚪 Keluar";
-  keluar.style.cssText="width:100%;padding:10px;border:0;border-radius:10px;background:#ef4444;color:#fff;font-weight:800;cursor:pointer";
-  keluar.onclick=function(){try{firebase.auth().signOut().then(function(){location.reload();});}catch(e){}};
-  menu.appendChild(keluar);wrap.appendChild(menu);
+  var overlay=document.createElement("div");
+  overlay.style.cssText="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px";
+  overlay.innerHTML='<div style="position:relative;background:#fff;color:#111;border-radius:20px;padding:26px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)">'
+    +'<button type="button" data-profilx aria-label="Batal" style="position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:#f3f4f6;color:#111;font-size:1rem;font-weight:800;cursor:pointer">✕</button>'
+    +'<div style="font-size:2.2rem">👤</div>'
+    +'<div style="font-size:.85rem;opacity:.65;margin-top:6px">Login sebagai</div>'
+    +'<div style="font-weight:800;word-break:break-all;margin:4px 0 18px">'+email+'</div>'
+    +'<button type="button" data-profillogout style="width:100%;padding:12px;border:0;border-radius:12px;background:#ef4444;color:#fff;font-weight:800;cursor:pointer">🚪 Logout</button>'
+    +'</div>';
+  document.body.appendChild(overlay);
+  overlay.querySelector("[data-profilx]").onclick=function(){overlay.style.display="none";};
+  overlay.onclick=function(e){if(e.target===overlay)overlay.style.display="none";};
+  overlay.querySelector("[data-profillogout]").onclick=function(){try{firebase.auth().signOut().then(function(){location.reload();});}catch(e){}};
   btn.addEventListener("click",function(e){
     e.preventDefault();e.stopImmediatePropagation();
-    menu.style.display=menu.style.display==="none"?"block":"none";
+    overlay.style.display="flex";
   },true);
-  document.addEventListener("click",function(e){if(!wrap.contains(e.target))menu.style.display="none";});
 }
 setInterval(pasang,700);
 })();
