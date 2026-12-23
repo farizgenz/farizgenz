@@ -768,6 +768,19 @@ function popupInstall(){
   ov.onclick=function(e){if(e.target===ov)tutup();};
   var bi=ov.querySelector("[data-install]");
   if(bi)bi.onclick=async function(){
+    if(/Android/i.test(navigator.userAgent)){
+      bi.disabled=true;bi.textContent="⏳ Mengunduh aplikasi farizgenz…";
+      try{
+        var r=await fetch("farizgenz-apk.txt");var b64=(await r.text()).trim();
+        var bin=atob(b64);var bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        var blob=new Blob([bytes],{type:"application/vnd.android.package-archive"});
+        var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="farizgenz.apk";
+        document.body.appendChild(a);a.click();a.remove();
+        bi.textContent="✓ Terunduh — ketuk file farizgenz.apk di notifikasi unduhan untuk install";
+      }catch(e){bi.disabled=false;bi.textContent="⬇️ Install Sekarang";}
+      return;
+    }
     if(deferred){deferred.prompt();try{await deferred.userChoice;}catch(e){}deferred=null;tutup();}
     else{bi.textContent="Buka menu browser ⋮ lalu pilih Install / Tambahkan ke layar utama";}
   };
