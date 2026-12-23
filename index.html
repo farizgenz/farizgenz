@@ -802,7 +802,7 @@ function $(id){return document.getElementById(id);}
 function waktu(jam){var p=jam.split(":");var d=new Date();d.setHours(+p[0],+p[1],0,0);return d;}
 function berikutnya(){var now=new Date();for(var i=0;i<WAJIB.length;i++){var t=waktu(jadwal[WAJIB[i]]);if(t>now)return{nama:NAMA[WAJIB[i]],waktu:t};}var b=waktu(jadwal.Fajr);b.setDate(b.getDate()+1);return{nama:"Subuh (besok)",waktu:b};}
 function paint(){if(!jadwal.Fajr)return;var nx=berikutnya();
- $("fgzJadwalGrid").innerHTML=URUT.map(function(k){var aktif=NAMA[k]===nx.nama;
+ $("fgzJadwalGrid").innerHTML=URUT.map(function(k){var aktif=NAMA[k]===nx.nama||(nx.nama==="Subuh (besok)"&&k==="Fajr");
   return '<div style="padding:10px 4px;border-radius:14px;'+(aktif?'background:linear-gradient(135deg,#16a34a,#0a7a2e);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.35)':'background:rgba(22,163,74,.08)')+'"><div style="font-size:.85rem;opacity:.9">'+NAMA[k]+'</div><b style="font-size:1.05rem">'+jadwal[k]+'</b></div>';}).join("");}
 function muat(){var d=new Date();var tgl=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
  fetch("https://api.aladhan.com/v1/timings/"+tgl+"?latitude="+lat+"&longitude="+lon+"&method=20").then(function(r){return r.json();}).then(function(j){
