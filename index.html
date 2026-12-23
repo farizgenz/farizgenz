@@ -731,7 +731,6 @@ var deferred=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
 function sudahInstall(){return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}
 function popupInstall(){
-  if(sudahInstall())return;
   if(document.getElementById("popupInstall"))return;
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   var ov=document.createElement("div");ov.id="popupInstall";
