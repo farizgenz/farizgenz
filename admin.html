@@ -111,7 +111,9 @@ backdrop-filter:blur(12px);transition:transform .18s,box-shadow .18s}
 .admin-card b{display:block}
 .admin-card small{opacity:.75}
 </style>
-<style id="ikonSimetrisCss">button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}button>*{flex:none}</style></head>
+<style id="ikonSimetrisCss">button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}button>*{flex:none}</style><link rel="manifest" href="manifest-admin.webmanifest">
+<meta name="theme-color" content="#0a7a2e">
+</head>
 <body><div class="bg-anim"></div>
 <header><div style="text-align:center;width:100%">
   <div class="logo" id="admLogo" style="width:64px;height:64px;border-radius:50%;margin:0 auto 8px;font-size:28px;box-shadow:0 8px 22px rgba(0,20,80,.45)">F</div>
@@ -141,6 +143,7 @@ backdrop-filter:blur(12px);transition:transform .18s,box-shadow .18s}
   </div>
   <div id="panel" style="display:none">
     <section><h2 class="sec">🗂️ Semua Admin Web Saya</h2><div class="admin-cards" id="adminCards">
+      <a class="admin-card" href="#settingFarizgenz"><span class="ic">⚙️</span><b>Setting farizgenz</b><small>pengaturan web farizgenz</small></a>
       <a class="admin-card" href="https://farizgenz.github.io/agenda-fariz/"><span class="ic">📅</span><b>Agenda Fariz</b><small>login di webnya</small></a>
       <a class="admin-card" href="https://farizgenz.github.io/baby/admin.html"><span class="ic">👶</span><b>Admin Baby</b><small>countdown &amp; jurnal</small></a>
       <a class="admin-card" href="https://farizgenz.github.io/guitariz/admin.html"><span class="ic">🎸</span><b>Admin Guitariz</b><small>chord gitar</small></a>
@@ -150,6 +153,7 @@ backdrop-filter:blur(12px);transition:transform .18s,box-shadow .18s}
       <a class="admin-card" href="https://skb25.my.id"><span class="ic">🏫</span><b>SKB 25</b><small>skb25.my.id</small></a>
     </div></section>
     
+    <section id="settingFarizgenz"><h2 class="sec">⚙️ Setting farizgenz</h2><div class="card"><p>Pengaturan web farizgenz ada di kartu-kartu di bawah ini: 🔔 Notifikasi Push, 🖼️ Logo Header, 🌆 Jumbotron, 📸 Galeri, dan 📚 KKI.</p></div></section>
     <section><h2 class="sec">🔔 Notifikasi Push</h2><div class="card">
       <label>Kunci VAPID (dari Firebase Console → Project settings → Cloud Messaging → Web Push certificates)</label>
       <input id="vapidKey" placeholder="Tempel kunci VAPID di sini">
@@ -405,6 +409,31 @@ function pasang(){
   },true);
 }
 setInterval(pasang,700);
+})();
+</script>
+<script id="installAdminJs">
+(function(){
+var promptInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();promptInstall=e;});
+function popup(){
+ if(document.getElementById("popupInstallAdmin"))return;
+ var ov=document.createElement("div");ov.id="popupInstallAdmin";
+ ov.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px";
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ ov.innerHTML='<div style="background:#fff;border-radius:20px;max-width:380px;width:100%;padding:24px;text-align:center;position:relative">'
+ +'<button id="tutupInstallAdmin" style="position:absolute;top:10px;right:12px;border:none;background:none;font-size:1.2rem;cursor:pointer">✕</button>'
+ +'<div style="font-size:2.6rem">📲</div><h3 style="margin:8px 0">Install Admin farizgenz</h3>'
+ +'<p style="opacity:.8">Install Admin farizgenz ke desktop / layar utama supaya bisa dibuka seperti aplikasi.</p>'
+ +(ios?'<p>Di iPhone: ketuk <b>Bagikan ⎋</b> lalu <b>Tambahkan ke Layar Utama</b>.</p>':'<button id="btnInstallAdmin" style="background:#0a7a2e;color:#fff;border:none;border-radius:999px;padding:12px 26px;font-size:1rem;cursor:pointer">⬇️ Install Sekarang</button>')
+ +'<div style="margin-top:12px"><button id="nantiInstallAdmin" style="border:none;background:none;cursor:pointer;opacity:.7">Nanti Saja</button></div></div>';
+ document.body.appendChild(ov);
+ function tutup(){ov.remove();}
+ document.getElementById("tutupInstallAdmin").onclick=tutup;
+ document.getElementById("nantiInstallAdmin").onclick=tutup;
+ var b=document.getElementById("btnInstallAdmin");
+ if(b)b.onclick=function(){if(promptInstall){promptInstall.prompt();promptInstall.userChoice.then(function(){promptInstall=null;tutup();});}else{alert("Buka menu browser (⋮) lalu pilih Install aplikasi / Tambahkan ke layar utama.");}};
+}
+setTimeout(popup,800);
 })();
 </script>
 </body></html>

@@ -1,0 +1,1 @@
+{"name": "Admin farizgenz", "short_name": "Admin farizgenz", "start_url": "./admin.html", "scope": "./", "display": "standalone", "background_color": "#052e16", "theme_color": "#0a7a2e", "icons": [{"src": "logo-hijau.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"}]}
