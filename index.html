@@ -755,15 +755,13 @@ function popupInstall(){
     else{bi.textContent="Buka menu browser ⋮ lalu pilih Install / Tambahkan ke layar utama";}
   };
 }
-var g=document.getElementById("introGate");
-function setelahIntro(){setTimeout(popupInstall,600);}
-if(g){
-  var obs=new MutationObserver(function(){
-    if(g.style.display==="none"||!document.body.contains(g)){obs.disconnect();setelahIntro();}
-  });
-  obs.observe(g,{attributes:true,attributeFilter:["style","class"]});
-  setTimeout(function(){obs.disconnect();if(!g||g.style.display==="none")setelahIntro();},12000);
-}else setelahIntro();
+var sudahPopup=false;
+function setelahIntro(){if(sudahPopup)return;sudahPopup=true;setTimeout(popupInstall,600);}
+var cekIntro=setInterval(function(){
+  var g=document.getElementById("introGate");
+  if(!g||g.style.opacity==="0"||g.style.display==="none"){clearInterval(cekIntro);setelahIntro();}
+},400);
+setTimeout(function(){clearInterval(cekIntro);setelahIntro();},11000);
 // banner peringatan notifikasi di bawah jam
 function bannerNotif(){
   var clock=document.getElementById("clockBar");if(!clock||document.getElementById("bannerNotif"))return;
