@@ -725,4 +725,57 @@ cek();setInterval(cek,2000);
 try{if(firebase.messaging)firebase.messaging().onMessage(p=>{const n=p.notification||{};tampil(n.title||"farizgenz",n.body||"", (p.data&&p.data.url)||location.href);});}catch(e){}
 })();
 </script>
+<script id="installNotifJs">
+(function(){
+var deferred=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
+function sudahInstall(){return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}
+function popupInstall(){
+  if(sudahInstall()||localStorage.getItem("fgzInstallTutup")==="1")return;
+  if(document.getElementById("popupInstall"))return;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var ov=document.createElement("div");ov.id="popupInstall";
+  ov.style.cssText="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px";
+  ov.innerHTML='<div style="position:relative;background:#fff;color:#14532d;border-radius:22px;padding:28px 24px;max-width:360px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)">'
+   +'<button type="button" data-x aria-label="Tutup" style="position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:#f0fdf4;color:#14532d;font-weight:800;cursor:pointer">✕</button>'
+   +'<div style="font-size:2.6rem">📲</div>'
+   +'<div style="font-weight:900;font-size:1.2rem;margin:8px 0 6px">Install farizgenz</div>'
+   +'<div style="font-size:.92rem;opacity:.8;margin-bottom:18px">'+(ios?"Tambahkan ke Layar Utama supaya farizgenz bisa dibuka seperti aplikasi dan notifikasi bisa masuk. Ketuk tombol Bagikan ⎋ lalu pilih “Tambahkan ke Layar Utama”.":"Install farizgenz ke desktop / layar utama supaya bisa dibuka seperti aplikasi, lebih cepat dan notifikasi bisa masuk.")+'</div>'
+   +(ios?'':'<button type="button" data-install style="width:100%;padding:13px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px">⬇️ Install Sekarang</button>')
+   +'<button type="button" data-nanti style="width:100%;padding:11px;border:0;border-radius:12px;background:#f0fdf4;color:#14532d;font-weight:700;cursor:pointer">Nanti Saja</button>'
+   +'</div>';
+  document.body.appendChild(ov);
+  function tutup(simpan){ov.remove();if(simpan)localStorage.setItem("fgzInstallTutup","1");}
+  ov.querySelector("[data-x]").onclick=function(){tutup(true);};
+  ov.querySelector("[data-nanti]").onclick=function(){tutup(false);};
+  ov.onclick=function(e){if(e.target===ov)tutup(false);};
+  var bi=ov.querySelector("[data-install]");
+  if(bi)bi.onclick=async function(){
+    if(deferred){deferred.prompt();try{await deferred.userChoice;}catch(e){}deferred=null;tutup(true);}
+    else{bi.textContent="Buka menu browser ⋮ lalu pilih Install / Tambahkan ke layar utama";}
+  };
+}
+var g=document.getElementById("introGate");
+function setelahIntro(){setTimeout(popupInstall,600);}
+if(g){
+  var obs=new MutationObserver(function(){
+    if(g.style.display==="none"||!document.body.contains(g)){obs.disconnect();setelahIntro();}
+  });
+  obs.observe(g,{attributes:true,attributeFilter:["style","class"]});
+  setTimeout(function(){obs.disconnect();if(!g||g.style.display==="none")setelahIntro();},12000);
+}else setelahIntro();
+// banner peringatan notifikasi di bawah jam
+function bannerNotif(){
+  var clock=document.getElementById("clockBar");if(!clock||document.getElementById("bannerNotif"))return;
+  var on=localStorage.getItem("fgzNotif")==="1"&&("Notification"in window)&&Notification.permission==="granted";
+  if(on)return;
+  var b=document.createElement("div");b.id="bannerNotif";
+  b.style.cssText="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 14px;background:#fef9c3;color:#713f12;font-weight:700;font-size:.9rem;text-align:center";
+  b.innerHTML='<span>🔔 Nyalakan notifikasi untuk mendapatkan info terbaru</span><button type="button" style="padding:7px 16px;border:0;border-radius:999px;background:#16a34a;color:#fff;font-weight:800;cursor:pointer">Nyalakan</button>';
+  clock.parentNode.insertBefore(b,clock.nextSibling);
+  b.querySelector("button").onclick=function(){var btn=document.getElementById("btnNotif");if(btn)btn.click();setTimeout(function(){if(localStorage.getItem("fgzNotif")==="1")b.remove();},1500);};
+}
+setInterval(bannerNotif,1000);bannerNotif();
+})();
+</script>
 </body></html>
