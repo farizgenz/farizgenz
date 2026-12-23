@@ -438,4 +438,20 @@ function popup(){
 setTimeout(popup,800);
 })();
 </script>
+<style id="settingToggleCss">.settingSembunyi{display:none!important}</style>
+<script id="settingToggleJs">
+document.addEventListener("DOMContentLoaded",function(){
+ var mulai=document.getElementById("settingFarizgenz");if(!mulai)return;
+ var seksyen=[];var el=mulai;
+ while(el){seksyen.push(el);el=el.nextElementSibling;if(el&&el.tagName!=="SECTION")break;}
+ seksyen.forEach(function(x){x.classList.add("settingSembunyi");});
+ document.querySelectorAll('a[href="#settingFarizgenz"]').forEach(function(a){
+  a.addEventListener("click",function(e){e.preventDefault();
+   var buka=mulai.classList.contains("settingSembunyi");
+   seksyen.forEach(function(x){x.classList.toggle("settingSembunyi",!buka);});
+   if(buka)mulai.scrollIntoView({behavior:"smooth"});
+  });
+ });
+});
+</script>
 </body></html>
