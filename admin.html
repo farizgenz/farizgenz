@@ -373,16 +373,17 @@ function emailLogin(){
 }
 function pasang(){
   var btn=document.getElementById("logoutBtn")||document.getElementById("btnAuth");
-  if(!btn||btn.dataset.profil)return;
+  if(!btn)return;
   var email=emailLogin();if(!email)return;
+  if(btn.dataset.profil){if(btn.innerHTML!=="👤")btn.innerHTML="👤";return;}
   btn.dataset.profil="1";
   var wrap=document.createElement("span");
   wrap.style.cssText="position:relative;display:inline-flex";
   btn.parentNode.insertBefore(wrap,btn);wrap.appendChild(btn);
   var awal=btn.innerHTML;
-  btn.innerHTML="👤 "+email+" ▾";
+  btn.innerHTML="👤";
   btn.title="Profil: "+email;
-  btn.style.cssText+=";display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;min-width:0;padding:9px 14px;border-radius:999px;font:inherit;font-weight:700;font-size:.9rem;white-space:nowrap;line-height:1";
+  btn.style.cssText+=";display:inline-flex;align-items:center;gap:6px;width:42px;height:42px;min-width:42px;padding:0;border-radius:50%;font:inherit;font-weight:700;font-size:1.05rem;flex:0 0 auto;white-space:nowrap;line-height:1";
   var overlay=document.createElement("div");
   overlay.style.cssText="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px";
   overlay.innerHTML='<div style="position:relative;background:#fff;color:#111;border-radius:20px;padding:26px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)">'
@@ -395,6 +396,7 @@ function pasang(){
   document.body.appendChild(overlay);
   overlay.querySelector("[data-profilx]").onclick=function(){overlay.style.display="none";};
   overlay.onclick=function(e){if(e.target===overlay)overlay.style.display="none";};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")overlay.style.display="none";});
   overlay.querySelector("[data-profillogout]").onclick=function(){try{firebase.auth().signOut().then(function(){location.reload();});}catch(e){}};
   btn.addEventListener("click",function(e){
     e.preventDefault();e.stopImmediatePropagation();
