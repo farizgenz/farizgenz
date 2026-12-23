@@ -731,7 +731,7 @@ var deferred=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
 function sudahInstall(){return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}
 function popupInstall(){
-  if(sudahInstall()||localStorage.getItem("fgzInstallTutup")==="1")return;
+  if(sudahInstall())return;
   if(document.getElementById("popupInstall"))return;
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   var ov=document.createElement("div");ov.id="popupInstall";
@@ -745,13 +745,13 @@ function popupInstall(){
    +'<button type="button" data-nanti style="width:100%;padding:11px;border:0;border-radius:12px;background:#f0fdf4;color:#14532d;font-weight:700;cursor:pointer">Nanti Saja</button>'
    +'</div>';
   document.body.appendChild(ov);
-  function tutup(simpan){ov.remove();if(simpan)localStorage.setItem("fgzInstallTutup","1");}
-  ov.querySelector("[data-x]").onclick=function(){tutup(true);};
-  ov.querySelector("[data-nanti]").onclick=function(){tutup(false);};
-  ov.onclick=function(e){if(e.target===ov)tutup(false);};
+  function tutup(){ov.remove();}
+  ov.querySelector("[data-x]").onclick=function(){tutup();};
+  ov.querySelector("[data-nanti]").onclick=function(){tutup();};
+  ov.onclick=function(e){if(e.target===ov)tutup();};
   var bi=ov.querySelector("[data-install]");
   if(bi)bi.onclick=async function(){
-    if(deferred){deferred.prompt();try{await deferred.userChoice;}catch(e){}deferred=null;tutup(true);}
+    if(deferred){deferred.prompt();try{await deferred.userChoice;}catch(e){}deferred=null;tutup();}
     else{bi.textContent="Buka menu browser ⋮ lalu pilih Install / Tambahkan ke layar utama";}
   };
 }
