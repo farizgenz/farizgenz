@@ -382,6 +382,7 @@ const btnNotif=document.getElementById("btnNotif");
 function paintNotif(){const on=localStorage.getItem("fgzNotif")==="1"&&("Notification"in window)&&Notification.permission==="granted";btnNotif.classList.toggle("off",!on);btnNotif.classList.toggle("off",!on);}
 paintNotif();
 btnNotif.addEventListener("click",async()=>{
+  if(/;\s*wv\)/.test(navigator.userAgent))return showToast("Di aplikasi farizgenz notifikasi sudah aktif otomatis ✓");
   if(!("Notification"in window))return showToast("Browser ini tidak mendukung notifikasi.");
   if(localStorage.getItem("fgzNotif")==="1"){localStorage.setItem("fgzNotif","0");paintNotif();return showToast("Notifikasi dimatikan");}
   const perm=await Notification.requestPermission();
