@@ -95,6 +95,10 @@ input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid 
 label{font-weight:600;font-size:.92rem}
 .lightbox{position:fixed;inset:0;background:rgba(0,2,16,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
 .lightbox img{max-width:100%;max-height:100%;border-radius:14px}
+
+/* anti glitch berkedip di WebView aplikasi */
+html.wv *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.wv section{content-visibility:visible!important}
 </style><style id="bodyLiquid">
 .bg-anim{overflow:hidden}
 .bg-anim::before,.bg-anim::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
@@ -171,7 +175,7 @@ transform:translateX(-120%);animation:introShine 2.6s ease infinite}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="farizgenz">
 <meta name="mobile-web-app-capable" content="yes">
-<style id="ikonSimetrisCss">button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}button>*{flex:none}</style></head>
+<style id="ikonSimetrisCss">button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}button>*{flex:none}</style><script>try{if(/;\s*wv\)/.test(navigator.userAgent))document.documentElement.classList.add("wv");}catch(e){}</script></head>
 <body><style id="introCss">
 #introGate{position:fixed;inset:0;z-index:9998;overflow:hidden;cursor:pointer;
 background:radial-gradient(circle at 20% 15%,rgba(163,230,53,.35),transparent 45%),radial-gradient(circle at 85% 80%,rgba(254,249,195,.5),transparent 45%),linear-gradient(160deg,#f0fdf4,#ecfccb 55%,#fefce8);
@@ -835,4 +839,4 @@ muat();
 if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){lat=p.coords.latitude;lon=p.coords.longitude;namaLokasi="Lokasi saya ("+lat.toFixed(3)+", "+lon.toFixed(3)+")";muat();},function(){});
 })();
 </script>
-</body></html>
+<script id="pwaSwJs">if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("firebase-messaging-sw.js").catch(function(){});});}</script></body></html>
