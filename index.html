@@ -175,7 +175,14 @@ transform:translateX(-120%);animation:introShine 2.6s ease infinite}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="farizgenz">
 <meta name="mobile-web-app-capable" content="yes">
-<style id="ikonSimetrisCss">button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}button>*{flex:none}</style><script>try{if(/;\s*wv\)/.test(navigator.userAgent))document.documentElement.classList.add("wv");}catch(e){}</script></head>
+<style id="ikonSimetrisCss">button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}button>*{flex:none}</style><script>try{if(/;\s*wv\)/.test(navigator.userAgent))document.documentElement.classList.add("wv");}catch(e){}</script><style id="antiGlitchMobile">
+@media(max-width:760px){
+ *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ section,main,.card{content-visibility:visible!important}
+ header{transform:translateZ(0)}
+}
+</style>
+</head>
 <body><style id="introCss">
 #introGate{position:fixed;inset:0;z-index:9998;overflow:hidden;cursor:pointer;
 background:radial-gradient(circle at 20% 15%,rgba(163,230,53,.35),transparent 45%),radial-gradient(circle at 85% 80%,rgba(254,249,195,.5),transparent 45%),linear-gradient(160deg,#f0fdf4,#ecfccb 55%,#fefce8);
