@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reels/Shorts/VT — farizgenz</title>
+<meta name="theme-color" content="#0a7a2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="reels.css?v=20261229">
+<style>
+:root{--text:#f4ffe9;--muted:#b7e4a8;--card:rgba(4,32,14,.55);--border:rgba(150,230,120,.32)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:#000;min-height:100dvh}
+.bg-anim{position:fixed;inset:0;z-index:-1;background:linear-gradient(120deg,#000,#032b12,#0a7a2e,#14532d,#3f6212,#032b12,#000);background-size:300% 300%;animation:bgMove 22s ease-in-out infinite}
+@keyframes bgMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+header{position:sticky;top:0;z-index:50;background:rgba(0,10,4,.78);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border-bottom:1px solid var(--border)}
+.header-inner{width:100%;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,40px);min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand .logo{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#0a7a2e,#17b845,#a3e635,#fef9c3);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff;overflow:hidden}
+.brand .logo img{width:100%;height:100%;object-fit:cover}
+.brand h1{font-size:1.3rem;margin:0;background:linear-gradient(90deg,#17b845,#a3e635,#fef9c3,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub{font-size:.78rem;color:var(--muted)}
+.back{margin-left:auto;color:var(--text);text-decoration:none;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid var(--border)}
+main{width:100%;max-width:none;margin:0;padding:18px clamp(14px,3vw,40px) 40px}
+footer{text-align:center;padding:22px;color:var(--muted)}
+</style></head><body>
+<div class="bg-anim"></div>
+<header><div class="header-inner">
+  <a class="brand" href="./"><div class="logo" id="siteLogo">F</div><div><h1>farizgenz</h1><span class="brand-sub">Website Pribadi Fariz</span></div></a>
+  <a class="back" href="./">← Beranda</a>
+</div></header>
+<main>
+  <section id="reelsPage">
+    <h2 style="margin:16px 0 4px">📱 Reels/Shorts/VT</h2>
+    <p style="color:var(--muted);margin:0 0 16px">Klik reels untuk memutar besar. Di PC/laptop, arahkan kursor ke kartu untuk pratinjau otomatis.</p>
+    <div class="reels-grid" id="reelsGrid"><p>Memuat reels…</p></div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> farizgenz</footer>
+<div class="player" id="player"><div class="player-box" style="position:relative">
+  <div class="player-screen" id="playerScreen"></div>
+  <h3 id="playerTitle"></h3><p id="playerMeta"></p>
+  <div class="reels-nav" id="reelsNav" hidden><button id="reelsPlayerPrev" type="button">‹ Sebelumnya</button><button id="reelsPlayerNext" type="button">Berikutnya ›</button></div>
+  <button id="playerClose" type="button" aria-label="Tutup" style="position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#dc2626;color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;z-index:5">✕</button>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+document.getElementById("yr").textContent=new Date().getFullYear();
+try{var t=localStorage.getItem("fgzTheme");if(t)document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<script>
+fetch("https://agenda-fariz-default-rtdb.asia-southeast1.firebasedatabase.app/farizgenzSite/logo.json").then(function(r){return r.json();}).then(function(v){if(v)document.getElementById("siteLogo").innerHTML='<img src="'+String(v).replace(/"/g,"&quot;")+'" alt="farizgenz">';}).catch(function(){});
+</script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCf0R9CFk5Xh7e37PLV_urUFKAmqI3WGmc",
+  authDomain: "agenda-fariz.firebaseapp.com",
+  databaseURL: "https://agenda-fariz-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "agenda-fariz",
+  storageBucket: "agenda-fariz.firebasestorage.app",
+  messagingSenderId: "1026996602407",
+  appId: "1:1026996602407:web:785f5477ea5601e364f002"
+};
+firebase.initializeApp(firebaseConfig);
+</script>
+<script src="reels.js?v=20261229"></script>
+</body></html>
