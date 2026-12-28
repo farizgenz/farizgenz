@@ -154,7 +154,7 @@ backdrop-filter:blur(12px);transition:transform .18s,box-shadow .18s}
       <a class="admin-card" href="https://skb25.my.id"><span class="ic">🏫</span><b>SKB 25</b><small>skb25.my.id</small></a>
     </div></section>
     
-    <section id="settingFarizgenz"><h2 class="sec">⚙️ Setting farizgenz</h2><div class="card"><p>Pengaturan web farizgenz ada di kartu-kartu di bawah ini: 🔔 Notifikasi Push, 🖼️ Logo Header, 🌆 Jumbotron, 📸 Galeri, dan 📚 KKI.</p></div></section>
+    <section id="settingFarizgenz"><h2 class="sec">⚙️ Setting farizgenz</h2><div class="card"><p>Pengaturan web farizgenz ada di kartu-kartu di bawah ini: 🔔 Notifikasi Push, 🖼️ Logo Header, 🌆 Jumbotron, 📸 Galeri, 📱 Reels/Shorts/VT, dan 📚 KKI.</p></div></section>
     <section><h2 class="sec">🔔 Notifikasi Push</h2><div class="card">
       <label>Kunci VAPID (dari Firebase Console → Project settings → Cloud Messaging → Web Push certificates)</label>
       <input id="vapidKey" placeholder="Tempel kunci VAPID di sini">
@@ -188,6 +188,17 @@ backdrop-filter:blur(12px);transition:transform .18s,box-shadow .18s}
       <label>Keterangan foto</label><input id="galCap" placeholder="cth: Liburan di pantai">
       <button class="btn" id="galSave">Tambah ke Galeri</button><div class="msg" id="galMsg"></div>
       <div id="galList" style="margin-top:14px"></div>
+    </div></section>
+    <section><h2 class="sec">📱 Reels/Shorts/VT</h2><div class="card" id="reelsAdminCard">
+      <h2 id="reelsFormTitle" style="margin-top:0">📱 Reels/Shorts/VT (link saja)</h2>
+      <p style="color:var(--muted);margin:0 0 12px;font-size:.92rem">Reels tampil di bawah jumbotron utama farizgenz (kartu vertikal 9:16, maks 10 di beranda, selebihnya di page Reels). Upload hanya lewat link — tanpa upload file. Tempel link video langsung (mp4/webm) ATAU link/kode embed (YouTube Shorts, Vimeo, Dailymotion, atau iframe dari tombol Share/Embed web lain; yang diambil hanya alamat https-nya, kode script ditolak). Data reels farizgenz terpisah dari RizzAdult.</p>
+      <label>Judul reels</label><input id="rTitle" placeholder="Judul reels">
+      <label>Link reels (mp4/webm langsung, atau link/kode embed)</label><textarea id="rLink" rows="3" placeholder="https://…/video.mp4  atau  https://youtube.com/shorts/…  atau kode &lt;iframe …&gt;"></textarea>
+      <label>Link poster/gambar sampul (opsional)</label><input id="rPoster" placeholder="https://…/poster.jpg">
+      <button class="btn" id="rAddBtn">➕ Tambah Reels</button> <button class="btn ghost" id="rCancelEditBtn" hidden>Batal Edit</button>
+      <div class="msg" id="rMsg"></div>
+      <h3 style="margin:18px 0 8px">📋 Daftar Reels (terbaru dulu)</h3>
+      <div id="reelsList" style="max-height:375px;overflow-y:auto;padding-right:6px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain">Memuat…</div>
     </div></section>
     <section><h2 class="sec">📚 KKI (Kontrak Kerja Individu)</h2><div class="card">
       <label>Judul KKI</label><input id="kkiTitle">
@@ -453,4 +464,77 @@ document.addEventListener("DOMContentLoaded",function(){
  });
 });
 </script>
-</body></html>
+<script id="pwaSwJs">if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("firebase-messaging-sw.js").catch(function(){});});}</script>
+<style>.film{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.film .info{flex:1;min-width:0}.film h3{margin:0 0 4px;font-size:1rem}.film p{margin:0;color:var(--muted);font-size:.85rem;word-break:break-all}</style>
+<script src="reels.js?v=20261229"></script>
+<script id="reelsAdminJs">
+/* reelsAdmin: CRUD Reels/Shorts/VT link-only ke farizgenzSite/reels */
+(function(){
+var $=function(id){return document.getElementById(id);};
+var cache={},editingReelId=null,loaded=false;
+function escR(x){return String(x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function isDirect(u){return /\.(mp4|webm|mov)(\?|#|$)/i.test(String(u||""));}
+function resetReelForm(){
+  editingReelId=null;
+  $("reelsFormTitle").textContent="📱 Reels/Shorts/VT (link saja)";
+  $("rAddBtn").textContent="➕ Tambah Reels";
+  $("rCancelEditBtn").hidden=true;
+  ["rTitle","rLink","rPoster"].forEach(function(id){$(id).value="";$(id).dispatchEvent(new Event("input",{bubbles:true}));});
+}
+$("rCancelEditBtn").onclick=function(){resetReelForm();$("rMsg").textContent="Edit dibatalkan.";};
+$("rAddBtn").onclick=async function(){
+  var t=$("rTitle").value.trim(),raw=$("rLink").value.trim(),poster=$("rPoster").value.trim();
+  if(!t){$("rMsg").textContent="Judul reels wajib diisi.";return;}
+  if(!raw){$("rMsg").textContent="Link reels wajib diisi (mp4/webm langsung atau link/kode embed).";return;}
+  if(poster&&!/^https:\/\//i.test(poster)){$("rMsg").textContent="Link poster harus diawali https:// — atau kosongkan.";return;}
+  var link="",embed="";
+  if(isDirect(raw)&&/^https:\/\//i.test(raw))link=raw;
+  else{
+    embed=embedUrlFgz(raw)||"";
+    if(!embed){$("rMsg").textContent="Link reels tidak valid — tempel link https mp4/webm, link YouTube Shorts/Vimeo/Dailymotion, atau kode iframe-nya (tanpa script).";return;}
+  }
+  $("rAddBtn").disabled=true;$("rMsg").textContent="Menyimpan…";
+  try{
+    var db=firebase.database();
+    if(editingReelId){
+      await db.ref("farizgenzSite/reels/"+editingReelId).update({t:t,link:link,embed:embed,poster:poster});
+      resetReelForm();$("rMsg").textContent="Reels berhasil diedit ✓";
+    }else{
+      await db.ref("farizgenzSite/reels").push({t:t,link:link,embed:embed,poster:poster,createdAt:Date.now()});
+      resetReelForm();$("rMsg").textContent="Reels ditambahkan ✓ Tampil di bawah jumbotron utama farizgenz.";
+    }
+  }catch(e){$("rMsg").textContent="Gagal menyimpan: "+e.message+" (cek Rules database sudah dipublish?)";}
+  $("rAddBtn").disabled=false;
+};
+window.loadReelsAdmin=function(){
+  if(loaded)return;loaded=true;
+  firebase.database().ref("farizgenzSite/reels").on("value",function(snap){
+    var v=snap.val()||{};cache=v;
+    var items=Object.entries(v).sort(function(a,b){return (b[1].createdAt||0)-(a[1].createdAt||0);});
+    $("reelsList").innerHTML=items.length?items.map(function(e){
+      var id=e[0],r=e[1];
+      var jenis=r.embed?"Embed":(r.link?"Video langsung":"—");
+      var poster=r.poster||"";
+      if(!poster&&r.embed){var m=String(r.embed).match(/youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]+)/);if(m)poster="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg";}
+      return '<div class="film">'+(poster?'<img src="'+escR(poster)+'" style="width:44px;height:72px;object-fit:cover;border-radius:8px">':'<img style="width:44px;height:72px;border-radius:8px">')
+        +'<div class="info"><h3>'+escR(r.t||"Reels")+'</h3><p>'+jenis+' · '+escR(r.embed||r.link||"")+'</p></div>'
+        +'<button class="btn ghost" data-reel-edit="'+id+'" title="Edit">✏️</button> <button class="btn ghost" data-reel-del="'+id+'" title="Hapus">🗑️</button></div>';
+    }).join(""):"Belum ada reels. Tambahkan lewat form di atas (link saja).";
+    document.querySelectorAll("[data-reel-edit]").forEach(function(b){b.onclick=function(){
+      var r=cache[b.dataset.reelEdit]||{};editingReelId=b.dataset.reelEdit;
+      $("rTitle").value=r.t||"";$("rLink").value=r.embed||r.link||"";$("rPoster").value=r.poster||"";
+      ["rTitle","rLink","rPoster"].forEach(function(id){$(id).dispatchEvent(new Event("input",{bubbles:true}));});
+      $("reelsFormTitle").textContent="✏️ Edit Reels";
+      $("rAddBtn").textContent="💾 Simpan Edit Reels";
+      $("rCancelEditBtn").hidden=false;
+      $("rMsg").textContent="Mengedit: "+(r.t||"");
+      document.getElementById("reelsAdminCard").scrollIntoView({behavior:"smooth"});
+    };});
+    document.querySelectorAll("[data-reel-del]").forEach(function(b){b.onclick=async function(){
+      if(confirm("Hapus reels ini?"))await firebase.database().ref("farizgenzSite/reels/"+b.dataset.reelDel).remove();
+    };});
+  });
+};
+})();
+</script>
+<script>if(window.loadReelsAdmin)loadReelsAdmin();</script></body></html>
